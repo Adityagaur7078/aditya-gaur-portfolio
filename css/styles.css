@@ -268,13 +268,13 @@ section.s{padding-block:clamp(64px,9vw,120px)}
 
 /* ===== HERO STAGE: designed on a fixed canvas and scaled as one piece, so zooming never moves its parts apart ===== */
 .scene{height:220svh}
-.hero{--dw:1440px;--dh:900px;--s:1;--sz:640px;--fs:262px;position:sticky;top:0;height:100svh;min-height:0;overflow:hidden;z-index:1}
+.hero{--dw:1440px;--dh:900px;--s:1;--sz:560px;--fs:262px;position:sticky;top:0;height:100svh;min-height:0;overflow:hidden;z-index:1}
 .hero.port{--sz:560px;--fs:230px}
 .stage{position:absolute;left:50%;top:50%;width:var(--dw);height:var(--dh);transform:translate(-50%,-50%) scale(var(--s));transform-origin:50% 50%}
 .hero .hn{position:absolute;inset:0;font:700 var(--fs)/.8 var(--d);padding:78px 0 48px;z-index:3}
 .hero.port .hn{padding:150px 0 110px}
 .hero .hn .l{white-space:nowrap}
-.hero .hn .l:first-child{transform:translateY(-24px)}
+.hero .hn .l:first-child{transform:translateY(12px)}
 .hero .hn .l:last-child{transform:translateX(-40px)}
 .hero #dots{position:absolute;inset:0;width:100%;height:100%;z-index:2}
 .hero .pt{position:absolute;bottom:0;left:50%;width:var(--sz);height:var(--sz);margin-left:calc(var(--sz)/-2)}
@@ -290,8 +290,8 @@ section.s{padding-block:clamp(64px,9vw,120px)}
 
 /* phone stage: narrower design canvas so text stays readable */
 .hero.port{--sz:420px;--fs:146px}
-.hero.port .hn{padding:110px 0 90px}
-.hero.port .hc{left:36px;top:300px;max-width:490px}
+.hero.port .hn{padding:220px 0 90px}
+.hero.port .hc{left:36px;top:80px;max-width:490px}
 .hero.port .sc{left:36px}
 .hero.port .tl{font-size:22px}
 
