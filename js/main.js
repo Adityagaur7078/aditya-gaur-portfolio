@@ -162,20 +162,50 @@ function reveal(root){
 
 /* ================= HERO: letters and sand follow the scroll position directly ================= */
 var heroL=-1,heroF=-1;
+function phonePortraitProgress(){
+  return Math.min(1,Math.max(0,(scrollY/innerHeight-.65)/.35));
+}
+function nameScrollProgress(){
+  return stageW<700
+    ?phonePortraitProgress()
+    :Math.min(1,Math.max(0,(scrollY/(innerHeight*1.1)-.05)/.75));
+}
+function resetName(){
+  $$('.hn .l').forEach(function(el){
+    el.style.removeProperty('--scroll-x');
+    el.style.removeProperty('opacity');
+    el.style.removeProperty('visibility');
+  });
+}
 function heroScroll(){
   var e=Math.min(1,Math.max(0,scrollY/(innerHeight*1.2)))*3;
-  var L=Math.min(1,e/1.8),lp=L*L,F=Math.min(1,e/.9);
-  if(lp>0||heroL>0){
-    $$('.hn .l:first-child .c').forEach(function(c,i){c.style.transform=lp>0?'translateX('+(-stageW*(.55+i*.1)*lp)+'px)':''});
-    $$('.hn .l:last-child .c').forEach(function(c,i){c.style.transform=lp>0?'translateX('+(stageW*(.55+i*.1)*lp)+'px)':''});
+  var nameP=reduce?0:nameScrollProgress(),F=Math.min(1,e/.9);
+  if(nameP>0){
+    var shift=stageW*(stageW<700?1.05:.9)*ease(nameP);
+    var opacity=1-ease(Math.min(1,Math.max(0,(nameP-.35)/.65)));
+    $$('.hn .l:first-child').forEach(function(el){
+      el.style.setProperty('--scroll-x',-shift+'px');
+      el.style.opacity=opacity;
+      el.style.visibility=opacity<.005?'hidden':'visible';
+    });
+    $$('.hn .l:last-child').forEach(function(el){
+      el.style.setProperty('--scroll-x',shift+'px');
+      el.style.opacity=opacity;
+      el.style.visibility=opacity<.005?'hidden':'visible';
+    });
+  }else if(heroL>0){
+    resetName();
   }
   if(F>0||heroF>0){
     ['.hc','.sc'].forEach(function(sel){var el=$(sel);el.style.opacity=F>0?1-F:'';el.style.transform=F>0?'translateY('+(-50*F)+'px)':''});
   }
-  heroL=lp;heroF=F;
-  S0.p=Math.min(1,Math.max(0,(e-.2)/2.8));
+  heroL=nameP;heroF=F;
+  S0.p=stageW<700
+    ?phonePortraitProgress()
+    :Math.min(1,Math.max(0,(e-.2)/2.8));
 }
 function resetHero(){
+  resetName();
   $$('.hn .c').forEach(function(c){c.style.transform=''});
   ['.hc','.sc'].forEach(function(sel){var el=$(sel);if(el){el.style.opacity='';el.style.transform=''}});
   heroL=-1;heroF=-1;
@@ -271,8 +301,17 @@ function clock(){try{$('#tm').textContent=new Intl.DateTimeFormat('en-GB',{timeZ
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 (function(){
   if(location.hash)history.replaceState(null,'',location.pathname+location.search);
-  window.scrollTo(0,0);
-  addEventListener('load',function(){window.scrollTo(0,0)});
+  function resetToTop(){
+    var behavior=html.style.scrollBehavior;
+    html.style.scrollBehavior='auto';
+    window.scrollTo(0,0);
+    requestAnimationFrame(function(){
+      window.scrollTo(0,0);
+      html.style.scrollBehavior=behavior;
+    });
+  }
+  resetToTop();
+  addEventListener('pageshow',function(e){if(!e.persisted)resetToTop()});
 })();
 
 /* ================= SAND ON PHONES AND TABLETS: the portrait disperses as you scroll ================= */
@@ -280,7 +319,9 @@ var sandRaf=0;
 function sandPhone(){
   sandRaf=0;
   if(reduce||$('.scene').classList.contains('pin'))return;
-  S0.p=Math.min(1,Math.max(0,(scrollY/(innerHeight*1.1)-.05)/.75));
+  S0.p=stageW<700
+    ?phonePortraitProgress()
+    :Math.min(1,Math.max(0,(scrollY/(innerHeight*1.1)-.05)/.75));
 }
 addEventListener('scroll',function(){if(!sandRaf)sandRaf=requestAnimationFrame(sandPhone)},{passive:true});
 sandPhone();

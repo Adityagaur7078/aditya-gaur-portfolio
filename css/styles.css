@@ -238,6 +238,12 @@ section.s{padding-block:clamp(64px,9vw,120px)}
 .demo-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#050507;pointer-events:none}
 .biteloop-demo{aspect-ratio:4/3}
 .biteloop-demo iframe{width:125%;height:125%;transform:scale(.8);transform-origin:top left}
+@media(max-width:900px){
+  .demo-box iframe,.biteloop-demo iframe{width:200%;height:200%;transform:scale(.5);transform-origin:top left}
+}
+@media(max-width:520px){
+  .demo-box iframe,.biteloop-demo iframe{width:300%;height:300%;transform:scale(.333333);transform-origin:top left}
+}
 .fv:hover .frame,.fv:focus-within .frame{transform:none}
 
 .rframe{max-width:900px;margin:0 0 22px}
@@ -274,8 +280,8 @@ section.s{padding-block:clamp(64px,9vw,120px)}
 .hero .hn{position:absolute;inset:0;font:700 var(--fs)/.8 var(--d);padding:78px 0 48px;z-index:3}
 .hero.port .hn{padding:150px 0 110px}
 .hero .hn .l{white-space:nowrap}
-.hero .hn .l:first-child{transform:translateY(12px)}
-.hero .hn .l:last-child{transform:translateX(-40px)}
+.hero .hn .l:first-child{transform:translate(var(--scroll-x,0px),12px)}
+.hero .hn .l:last-child{transform:translate(calc(-40px + var(--scroll-x,0px)),0)}
 .hero #dots{position:absolute;inset:0;width:100%;height:100%;z-index:2}
 .hero .pt{position:absolute;bottom:0;left:50%;width:var(--sz);height:var(--sz);margin-left:calc(var(--sz)/-2)}
 .hero .hc{position:absolute;z-index:4;left:90px;top:330px;right:auto;max-width:300px}
@@ -289,11 +295,15 @@ section.s{padding-block:clamp(64px,9vw,120px)}
 #projects{position:relative;z-index:auto;margin-top:0;background:none}
 
 /* phone stage: narrower design canvas so text stays readable */
-.hero.port{--sz:420px;--fs:146px}
+.hero.port{--sz:600px;--fs:146px}
 .hero.port .hn{padding:220px 0 90px}
 .hero.port .hc{left:36px;top:80px;max-width:490px}
+.hero.port .hn .l:last-child{transform:translate(calc(-40px + var(--scroll-x,0px)),24px)}
 .hero.port .sc{left:36px}
 .hero.port .tl{font-size:22px}
+@media(max-width:700px) and (orientation:portrait){
+  .scene{height:200svh}
+}
 
 /* footer name: capped like the other headings, so zooming never enlarges it */
 .wm .l{font:700 max(2.6rem,min(12.2vw,150px))/.82 var(--d)}
@@ -308,3 +318,7 @@ footer .fr2{margin-top:clamp(20px,3vw,32px)}
 /* the footer name uses the bright page text colour, not the grey label colour */
 footer .wm .l,footer .wm .c{color:var(--tx)}
 footer{position:relative;z-index:95}
+@media(max-width:700px){
+  #contact{min-height:0;padding-bottom:16px}
+  footer{padding-top:16px}
+}
