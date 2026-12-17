@@ -247,7 +247,7 @@ section.s{padding-block:clamp(64px,9vw,120px)}
 .fv:hover .frame,.fv:focus-within .frame{transform:none}
 
 .rframe{max-width:900px;margin:0 0 22px}
-.rpdf-in{display:block;width:100%;height:clamp(460px,70svh,760px);border:0;background:#0b0b10}
+.rframe iframe.rpdf-in{display:block;width:100%;height:clamp(460px,70svh,760px);border:0;background:#0b0b10}
 
 /* zoom and narrow-screen safety: nothing inside a card may push the page sideways */
 .wk,.wk>*,.fv,.info,.demo-box{min-width:0}
@@ -292,6 +292,10 @@ section.s{padding-block:clamp(64px,9vw,120px)}
 .hero.port .hr{display:none}
 .hero .sc{position:absolute;z-index:4;left:90px;bottom:24px;right:auto}
 .hero.port .sc{left:60px}
+@media(min-width:901px) and (orientation:landscape){
+  .hero:not(.port) .pt{bottom:16px}
+  .hero:not(.port) .hn .l:last-child{transform:translate(calc(-40px + var(--scroll-x,0px)),16px)}
+}
 #projects{position:relative;z-index:auto;margin-top:0;background:none}
 
 /* phone stage: narrower design canvas so text stays readable */
@@ -319,6 +323,6 @@ footer .fr2{margin-top:clamp(20px,3vw,32px)}
 footer .wm .l,footer .wm .c{color:var(--tx)}
 footer{position:relative;z-index:95}
 @media(max-width:700px){
-  #contact{min-height:0;padding-bottom:16px}
-  footer{padding-top:16px}
+  #contact{min-height:0;padding-bottom:8px}
+  footer{padding-top:8px}
 }
