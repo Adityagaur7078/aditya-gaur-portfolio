@@ -235,9 +235,8 @@ section.s{padding-block:clamp(64px,9vw,120px)}
 .dpdf{display:block;width:100%;height:82svh;border:0;background:#0b0b10}
 
 .demo-box{position:relative;aspect-ratio:16/10;max-height:460px;overflow:hidden;background:#050507}
-.demo-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#050507;pointer-events:none}
+.demo-box iframe{position:absolute;inset:0;width:200%;height:200%;transform:scale(.5);transform-origin:top left;border:0;background:#050507;pointer-events:none}
 .biteloop-demo{aspect-ratio:4/3}
-.biteloop-demo iframe{width:125%;height:125%;transform:scale(.8);transform-origin:top left}
 @media(max-width:900px){
   .demo-box iframe,.biteloop-demo iframe{width:200%;height:200%;transform:scale(.5);transform-origin:top left}
 }
@@ -293,8 +292,8 @@ section.s{padding-block:clamp(64px,9vw,120px)}
 .hero .sc{position:absolute;z-index:4;left:90px;bottom:24px;right:auto}
 .hero.port .sc{left:60px}
 @media(min-width:901px) and (orientation:landscape){
-  .hero:not(.port) .pt{bottom:16px}
-  .hero:not(.port) .hn .l:last-child{transform:translate(calc(-40px + var(--scroll-x,0px)),16px)}
+  .hero:not(.port) .pt{bottom:32px}
+  .hero:not(.port) .hn .l:last-child{transform:translate(calc(-40px + var(--scroll-x,0px)),32px)}
 }
 #projects{position:relative;z-index:auto;margin-top:0;background:none}
 
@@ -325,4 +324,8 @@ footer{position:relative;z-index:95}
 @media(max-width:700px){
   #contact{min-height:0;padding-bottom:8px}
   footer{padding-top:8px}
+}
+@media(min-width:701px){
+  #contact{min-height:0;padding-bottom:24px}
+  footer{padding-top:24px}
 }
