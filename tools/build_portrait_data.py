@@ -37,7 +37,9 @@ def build():
     bl = np.asarray(Image.fromarray((lum * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(3.2))).astype(float) / 255
     det = np.clip(lum + 1.5 * (lum - bl), 0, 1)
     b = np.clip(np.power(det, 0.46) * 1.1, 0, 1)
-    out = np.where(A > 0.5, 10 + np.round(b * 245), 0).astype(np.uint8)
+    # feathered edge: soft alpha fades the silhouette and fine hair wisps out instead of cutting them off
+    edge = np.clip((A - 0.12) / 0.4, 0, 1)
+    out = np.where(A > 0.12, np.round((10 + b * 245) * np.maximum(edge, 0.3)), 0).astype(np.uint8)
     return GW, gh, out
 
 
