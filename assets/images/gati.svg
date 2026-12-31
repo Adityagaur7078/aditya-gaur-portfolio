@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 485">
+<defs>
+  <linearGradient id="sky" x2="1" y2="1"><stop stop-color="#0d6061"/><stop offset="1" stop-color="#0bb895"/></linearGradient>
+  <pattern id="roads" width="172" height="140" patternUnits="userSpaceOnUse" patternTransform="rotate(24)">
+    <path d="M0 0H172V140H0ZM22 0V140M104 0V96H172M0 60H172M0 114H104M68 0V60" fill="none" stroke="#bdd8d5" stroke-width="5"/>
+  </pattern>
+  <clipPath id="glass"><rect x="423" y="40" width="258" height="514" rx="32"/></clipPath>
+</defs>
+<path fill="url(#sky)" d="M0 0h800v485H0z"/>
+<path fill="url(#roads)" opacity=".14" d="M0 0h800v485H0z"/>
+<path d="M-29 447L94 365H230L338 264H513L613 170H730L819 68" fill="none" stroke="#fff" opacity=".38" stroke-dasharray="7 10" stroke-width="4" stroke-linecap="round"/>
+<circle cx="94" cy="365" r="18" fill="#e3fffc"/><circle cx="94" cy="365" r="9" fill="#0b716b"/>
+<g transform="rotate(10 550 254)">
+ <rect x="397" y="52" width="289" height="539" rx="48" fill="#003938" opacity=".42"/>
+ <rect x="408" y="25" width="288" height="540" rx="47" fill="#10191c" stroke="#253e41" stroke-width="6"/>
+ <g clip-path="url(#glass)">
+  <path d="M400 0h301v540H400z" fill="#f5fcf8"/>
+  <path d="M378 250Q500 270 531 178T712 27" fill="none" stroke="#8ad5e0" stroke-width="30"/>
+  <path d="M420 72h63v78h-63zm192 178h88v57h-88z" fill="#a5d8b0"/>
+  <path fill="url(#roads)" d="M400 12h310v420H400z"/>
+  <path d="M470 263 L509 192 Q517 178 531 184.6 L556 196.4 Q570 203 576.6 189 L607 125 L616 106" stroke="#153338" stroke-width="7" stroke-linejoin="round" fill="none"/>
+  <circle cx="470" cy="263" r="13" fill="#15997c" stroke="white" stroke-width="5"/>
+  <path d="M616 115C603 100 596 94 596 83a20 20 0 0 1 40 0c0 11-7 17-20 32Z" fill="#0e292a"/>
+  <circle cx="616" cy="83" r="7" fill="white"/>
+  <rect x="423" y="301" width="258" height="210" rx="21" fill="white"/>
+  <rect x="528" y="314" width="46" height="4" rx="2" fill="#a4b6b6"/>
+  <text x="442" y="351" font-family="Arial,sans-serif" font-weight="bold" font-size="20" fill="#153338">Choose a ride</text>
+  <g fill="#edf5f3" stroke="#a7bfb8"><rect x="441" y="366" width="221" height="63" rx="10"/></g>
+  <g transform="translate(448,375)" fill="#235451">
+   <path d="M2 21l8-2 10-10h24l10 10 9 5v10H2z"/><path d="M18 18l5-6h16l6 6z" fill="white"/>
+   <circle cx="16" cy="34" r="6" fill="#0b1917"/><circle cx="50" cy="34" r="6" fill="#0b1917"/>
+  </g>
+  <text x="522" y="403" font-size="16" font-weight="bold" font-family="Arial" fill="#121c1d">GATI Car</text>
+  <circle cx="640" cy="398" r="8" stroke="#0e816e" fill="none" stroke-width="3"/><circle cx="640" cy="398" r="4" fill="#0e816e"/>
+  <rect x="441" y="445" width="222" height="48" rx="12" fill="#102f30"/>
+  <text x="552" y="475" font-size="16" fill="white" text-anchor="middle" font-family="Arial" font-weight="bold">Confirm ride</text>
+  <rect x="508" y="46" width="88" height="21" rx="13" fill="#10191c"/>
+ </g>
+</g>
+</svg>

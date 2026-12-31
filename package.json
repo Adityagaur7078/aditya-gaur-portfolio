@@ -1,10 +1,22 @@
 {
   "name": "aditya-gaur-portfolio",
-  "version": "1.0.0",
   "private": true,
-  "description": "Personal portfolio of Aditya Gaur (static HTML, CSS and JavaScript).",
+  "version": "1.0.0",
+  "description": "Aditya Gaur's responsive portfolio",
   "scripts": {
     "start": "npx --yes serve -l 3000 --no-request-logging .",
-    "check": "node --check js/main.js && node --check js/portrait-data.js"
+    "check": "node tools/check.mjs",
+    "preview": "node tools/preview.mjs",
+    "portrait": "node tools/portrait-fallback.mjs",
+    "vendor": "node tools/vendor.mjs"
+  },
+  "dependencies": {
+    "gsap": "3.13.0",
+    "@fontsource-variable/space-grotesk": "5.2.5",
+    "@fontsource-variable/dm-sans": "5.2.5",
+    "motion": "12.43.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
   }
 }

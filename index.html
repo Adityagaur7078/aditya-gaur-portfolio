@@ -1,81 +1,780 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Aditya Gaur — Full-Stack Developer</title>
-<meta name="description" content="Aditya Gaur is a full-stack developer from Kotdwar, Uttarakhand building web applications with React, Node.js, Express and MongoDB.">
-<meta property="og:title" content="Aditya Gaur — Full-Stack Developer"><meta property="og:type" content="website">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Aditya Gaur","jobTitle":"Full-Stack Developer","email":"mailto:adityagaur7078@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Kotdwar","addressRegion":"Uttarakhand","addressCountry":"IN"},"knowsAbout":["JavaScript","TypeScript","React","Node.js","Express","MongoDB","PostgreSQL","Data structures and algorithms"],"alumniOf":{"@type":"CollegeOrUniversity","name":"University of Mysore"},"sameAs":["https://github.com/Adityagaur7078","https://www.linkedin.com/in/aditya-gaur-b484412bb/","https://leetcode.com/u/Aditya_decode/","https://x.com/aditya_decode"]}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-<noscript><style>#ld{display:none!important}</style></noscript>
-<link rel="stylesheet" href="css/styles.css"></head><body>
-<a class="skip" href="#main">Skip to content</a>
-<div id="ld" role="status" aria-label="Loading"><div class="lh t"></div><div class="lh b"></div><canvas id="ldc" aria-hidden="true"></canvas><span class="lt m">Aditya Gaur, full-stack developer</span></div><div id="wipe" aria-hidden="true"></div>
-<canvas id="bgc" aria-hidden="true"></canvas>
-<div id="bar" aria-hidden="true"></div><div id="cnt" class="m" aria-hidden="true">Scroll 00 / 100</div>
-<header id="hd">
-<a class="logo" href="#home" aria-label="Aditya Gaur, home"><i></i>Aditya Gaur</a>
-<nav class="pill" aria-label="Primary"><span class="ind" aria-hidden="true"></span><a href="#home">Home</a><a href="#projects">Work</a><a href="#about">About</a><a href="#stack">Stack</a><a href="#resume">Resume</a><a href="#contact">Contact</a></nav>
-<div class="tools"><a class="btn p" href="#contact">Let's talk</a><button id="mb" class="btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button></div>
-</header>
-<div id="menu" role="dialog" aria-modal="true" aria-label="Site menu" inert><div class="mi">
-<nav aria-label="Menu"><a class="l" href="#home" style="--i:0"><span class="n">01</span><span class="t"><b>Home</b></span></a><a class="l" href="#projects" style="--i:1"><span class="n">02</span><span class="t"><b>Work</b></span></a><a class="l" href="#about" style="--i:2"><span class="n">03</span><span class="t"><b>About</b></span></a><a class="l" href="#stack" style="--i:3"><span class="n">04</span><span class="t"><b>Stack</b></span></a><a class="l" href="#resume" style="--i:4"><span class="n">05</span><span class="t"><b>Resume</b></span></a><a class="l" href="#contact" style="--i:5"><span class="n">06</span><span class="t"><b>Contact</b></span></a></nav>
-<div class="mf m"><a href="mailto:adityagaur7078@gmail.com">adityagaur7078@gmail.com</a><a rel="noopener noreferrer" target="_blank" href="https://github.com/Adityagaur7078">GitHub</a><a rel="noopener noreferrer" target="_blank" href="https://www.linkedin.com/in/aditya-gaur-b484412bb/">LinkedIn</a><a rel="noopener noreferrer" target="_blank" href="https://x.com/aditya_decode">X</a><a rel="noopener noreferrer" target="_blank" href="https://leetcode.com/u/Aditya_decode/">LeetCode</a></div></div></div>
+<!doctype html>
+<html lang="en" data-theme="dark">
 
-<main id="main">
-<div class="scene"><section class="hero" id="home" aria-label="Introduction">
-<div class="stage">
-<h1 class="hn" aria-label="Aditya Gaur"><span class="l" aria-hidden="true" data-split>Aditya</span><span class="l" aria-hidden="true" data-split>Gaur</span></h1>
-<canvas id="dots" aria-hidden="true"></canvas>
-<div class="pt" role="img" aria-label="Portrait of Aditya Gaur, wearing glasses, a black hoodie and a black blazer, arms crossed"></div>
-<div class="hc"><p class="tl"><span>Full-stack developer building web apps, from the interface to the API behind it.</span></p><div class="cta"><a class="btn p" href="#projects">Explore projects</a><a class="btn" href="#contact">Let's talk</a></div></div>
-<a class="sc m" href="#projects" aria-label="Scroll to selected work"><span>Scroll</span><i></i></a>
-</div></section>
-</div>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10110f">
+  <title>Aditya Gaur — Full-Stack Developer</title>
+  <meta name="description"
+    content="Aditya Gaur, full-stack developer in Kotdwar, India. Explore GATI, BiteLoop and 30 JavaScript projects.">
+  <meta property="og:title" content="Aditya Gaur — Full-Stack Developer">
+  <meta property="og:description" content="My projects, engineering notes and résumé. Open to remote work.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/images/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="preload" as="image" href="assets/images/wave.svg">
+  <script
+    type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Aditya Gaur","jobTitle":"Full-Stack Developer","email":"mailto:adityagaur7078@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Kotdwar","addressRegion":"Uttarakhand","addressCountry":"IN"},"knowsAbout":["JavaScript","TypeScript","React","Node.js","Express","MongoDB","Java"],"affiliation":{"@type":"CollegeOrUniversity","name":"University of Mysore"},"sameAs":["https://github.com/Adityagaur7078","https://www.linkedin.com/in/aditya-gaur-b484412bb/","https://leetcode.com/u/Aditya_decode/","https://x.com/aditya_decode"]}</script>
+  <script>
+    // Reset the reading position on a fresh visit or reload, including old hash URLs.
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    if (location.hash) {
+      try { history.replaceState(null, '', location.href.split('#')[0]); } catch { }
+    }
+    window.scrollTo(0, 0);
+    const root = document.documentElement;
+    try { if (localStorage.getItem('aditya-theme') === 'light') root.dataset.theme = 'light'; } catch { }
+    root.classList.add('js');
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      root.classList.add('entering');
+      // Keep every link accessible if a dependency fails or takes too long.
+      window.setTimeout(() => root.classList.remove('entering'), 3200);
+    }
+  </script>
+  <script defer src="vendor/gsap.min.js"></script>
+  <script defer src="vendor/motion.min.js"></script>
+  <script defer src="js/portrait-data.js"></script>
+  <script defer src="js/portrait.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
 
-<section class="s" id="projects" aria-labelledby="t-work"><div class="wrap"><p class="m" data-rv>Selected work</p><h2 class="big" id="t-work">Two full-stack projects.</h2>
-<article class="wk" id="card-gati"><a class="fv" href="https://gati-tawny-tau.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Open the GATI live demo in a new tab"><div class="frame"><div class="bar"><i></i><i></i><i></i><span class="m">gati-tawny-tau.vercel.app</span></div><div class="demo-box"><iframe data-src="https://gati-tawny-tau.vercel.app/" title="GATI live demo preview" loading="lazy" referrerpolicy="no-referrer"></iframe></div></div></a><div class="info"><p class="m">Ride booking &middot; GATI</p><h3>GATI.</h3><p class="d">A full-stack ride-booking app with separate sign-in flows for riders and captains.</p><ul class="tg" aria-label="GATI technologies"><li>React</li><li>Node.js</li><li>Express</li><li>MongoDB</li></ul><div class="pl"><a class="btn p" href="https://github.com/Adityagaur7078/GATI" target="_blank" rel="noopener noreferrer" aria-label="View GATI source on GitHub">View on GitHub</a><a class="btn" href="https://gati-tawny-tau.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Open GATI live demo in a new tab">Open live demo</a></div></div></article><article class="wk" id="card-biteloop"><a class="fv" href="https://bite-loop.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Open the BiteLoop live demo in a new tab"><div class="frame"><div class="bar"><i></i><i></i><i></i><span class="m">bite-loop.vercel.app</span></div><div class="demo-box biteloop-demo"><iframe data-src="https://bite-loop.vercel.app/" title="BiteLoop live demo preview" loading="lazy" referrerpolicy="no-referrer" scrolling="no"></iframe></div></div></a><div class="info"><p class="m">Food discovery &middot; BiteLoop</p><h3>BiteLoop.</h3><p class="d">A food-discovery platform built around short reels that partners publish and users like and save.</p><ul class="tg" aria-label="BiteLoop technologies"><li>React</li><li>Node.js</li><li>MongoDB</li><li>ImageKit</li></ul><div class="pl"><a class="btn p" href="https://github.com/Adityagaur7078/BiteLoop" target="_blank" rel="noopener noreferrer" aria-label="View BiteLoop source on GitHub">View on GitHub</a><a class="btn" href="https://bite-loop.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Open BiteLoop live demo in a new tab">Open live demo</a></div></div></article></div></section>
+<body>
+  <canvas class="overture" aria-hidden="true"></canvas>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="i-down" viewBox="0 0 24 24">
+        <path d="M12 3v17m-7-7 7 7 7-7" />
+      </symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24">
+        <rect x="5.2" y="2" width="13.6" height="20" rx="3" />
+        <path d="M10 18.5h4" />
+      </symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="7" height="7" rx="1.4" />
+        <rect x="14" y="3" width="7" height="7" rx="1.4" />
+        <rect x="3" y="14" width="7" height="7" rx="1.4" />
+        <rect x="14" y="14" width="7" height="7" rx="1.4" />
+      </symbol>
+      <symbol id="i-file" viewBox="0 0 24 24">
+        <path d="M6 2.5h8l5 5v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-17a1 1 0 0 1 1-1Zm7 0V9h6M8.5 13H15m-6.5 4h5" />
+      </symbol>
+      <symbol id="i-github" viewBox="0 0 24 24">
+        <path fill="currentColor" stroke="none"
+          d="M12 .7C5.66.7.5 5.84.5 12.18c0 5.07 3.29 9.37 7.86 10.89.57.1.78-.25.78-.55v-2.13c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.71.08-.7.08-.7 1.15.09 1.76 1.2 1.76 1.2 1.02 1.75 2.69 1.25 3.35.95.11-.74.4-1.25.73-1.54-2.56-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.16 1.18a10.89 10.89 0 0 1 5.75 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.13c0 .3.2.66.79.55a11.5 11.5 0 0 0 7.85-10.89C23.5 5.84 18.35.7 12 .7Z" />
+      </symbol>
+      <symbol id="i-linkedin" viewBox="0 0 24 24">
+        <path fill="currentColor" stroke="none" fill-rule="evenodd"
+          d="M3.5 1.5h17a2 2 0 0 1 2 2v17a2 2 0 0 1-2 2h-17a2 2 0 0 1-2-2v-17a2 2 0 0 1 2-2Zm1.2 8.1v9.5h3.1V9.6ZM6.25 4.7a1.8 1.8 0 1 0 .001 3.6 1.8 1.8 0 0 0-.001-3.6ZM10 9.6v9.5h3v-4.7c0-1.27.25-2.54 1.8-2.54 1.55 0 1.56 1.47 1.56 2.63v4.61h3.02v-5.24c0-2.58-.55-4.55-3.54-4.55a3.17 3.17 0 0 0-2.89 1.59V9.6Z" />
+      </symbol>
+      <symbol id="i-leetcode" viewBox="0 0 24 24">
+        <path stroke-width="2.6"
+          d="M14.6 2 4.2 12.3a3.45 3.45 0 0 0 0 4.8l4 4a3.83 3.83 0 0 0 5.2.1l3.5-3.4M8.1 8.4c2.3-2.3 4.6-2.1 6.6-.1l2.4 2.4m-6 3.9h10" />
+      </symbol>
+      <symbol id="i-x" viewBox="0 0 24 24">
+        <path fill="currentColor" stroke="none"
+          d="M18.7 2h3.35l-7.46 8.5L23.36 22H16.5l-5.37-7-6.15 7H1.61l7.96-9.08L1.2 2h7.04l4.86 6.43ZM17.63 20h1.86L7.23 3.92H5.24Z" />
+      </symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24">
+        <rect x="2.5" y="4.5" width="19" height="15" rx="3" />
+        <path d="m3.5 6 8.5 6.3L20.5 6" />
+      </symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24">
+        <path d="M19 10c0 5.3-7 11.5-7 11.5S5 15.3 5 10a7 7 0 0 1 14 0Z" />
+        <circle cx="12" cy="10" r="2.4" />
+      </symbol>
+      <symbol id="i-play" viewBox="0 0 24 24">
+        <path fill="currentColor" stroke="none"
+          d="M5 4a1.5 1.5 0 0 1 2.3-1.3l13 8a1.5 1.5 0 0 1 0 2.6l-13 8A1.5 1.5 0 0 1 5 20Z" />
+      </symbol>
+      <symbol id="i-close" viewBox="0 0 24 24">
+        <path d="m5 5 14 14M19 5 5 19" />
+      </symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24">
+        <rect x="8" y="8" width="13" height="13" rx="2.5" />
+        <path d="M15 5.3V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h.4" />
+      </symbol>
+      <symbol id="i-zoom" viewBox="0 0 24 24">
+        <circle cx="10.5" cy="10.5" r="7.5" />
+        <path d="m16 16 5 5M7 10.5h7M10.5 7v7" />
+      </symbol>
+      <symbol id="i-language" viewBox="0 0 24 24">
+        <path d="M7 6 1.5 12 7 18M17 6l5.5 6-5.5 6M14 3l-4 18" />
+      </symbol>
+      <symbol id="i-frontend" viewBox="0 0 24 24">
+        <rect x="2" y="3" width="20" height="18" rx="2" />
+        <path d="M2 8h20M9 8v13M5.5 5.5h.01M8 5.5h.01" />
+      </symbol>
+      <symbol id="i-backend" viewBox="0 0 24 24">
+        <rect x="2" y="3" width="20" height="7" rx="2" />
+        <rect x="2" y="14" width="20" height="7" rx="2" />
+        <path d="M6.5 6.5h.01M6.5 17.5h.01m5.5 0h6M12 6.5h6" />
+      </symbol>
+      <symbol id="i-database" viewBox="0 0 24 24">
+        <ellipse cx="12" cy="5" rx="8.5" ry="3.5" />
+        <path d="M3.5 5v14c0 4.6 17 4.6 17 0V5m0 7c0 4.6-17 4.6-17 0" />
+      </symbol>
+      <symbol id="i-git" viewBox="0 0 24 24">
+        <circle cx="6" cy="5" r="2.6" />
+        <circle cx="18" cy="5" r="2.6" />
+        <circle cx="6" cy="19" r="2.6" />
+        <path d="M6 7.6v8.8M18 7.6C18 16 6 10 6 16" />
+      </symbol>
+      <symbol id="i-book" viewBox="0 0 24 24">
+        <path d="M12 6c-2.5-2.5-6-2.8-10-2v15q6-1.5 10 2 4-3.5 10-2V4c-4-.8-7.5-.5-10 2Zm0 0v15" />
+      </symbol>
+    </defs>
+  </svg>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header">
+    <div class="wrap nav-wrap">
+      <a class="brand" href="#home" aria-label="Aditya Gaur, home"><svg class="code-mark" aria-hidden="true"
+          viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="4.8" stroke-linecap="round"
+          stroke-linejoin="round">
+          <path class="angle" pathLength="1" d="M18 9 5 20l13 11" />
+          <path class="slash" pathLength="1" d="M38 3 26 37" />
+          <path class="angle" pathLength="1" d="m46 31 13-11L46 9" />
+        </svg></a>
+      <nav id="nav" aria-label="Main">
+        <a href="#home" aria-current="location">Home</a>
+        <a href="#projects">Work</a>
+        <a href="#about">About</a>
+        <a href="#stack">Tools</a>
+        <a href="#resume">Resume</a>
+        <span class="indicator" aria-hidden="true"></span>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme" type="button" role="switch" aria-checked="false" aria-label="Light mode"
+          title="Switch to light mode">
+          <span class="switch-sky" aria-hidden="true">
+            <svg viewBox="0 0 80 40" fill="none">
+              <g class="stars" fill="currentColor">
+                <path d="m53 8 1.3 4.7 4.7 1.3-4.7 1.3L53 20l-1.3-4.7L47 14l4.7-1.3Z" />
+                <path d="m65 18 .8 3.2 3.2.8-3.2.8L65 26l-.8-3.2L61 22l3.2-.8Z" />
+                <circle cx="46" cy="24" r="1.3" />
+                <circle cx="64" cy="9" r="1" />
+              </g>
+              <g class="clouds" fill="#fffef5">
+                <path d="M7 23a5 5 0 0 1 6-5 8 8 0 0 1 15 2 5 5 0 0 1 7 4H7Z" />
+                <path d="M26 12a4 4 0 0 1 7-2 4 4 0 0 1 4 3H26Z" />
+              </g>
+              <path class="range-back" d="M0 34 14 26l11 5 16-9 15 9 10-4 14 6v7H0Z" />
+              <path class="range-front" d="M0 30 17 34l12-4 14 5 15-3 22 4v4H0Z" />
+            </svg>
+          </span>
+          <span class="theme-thumb" aria-hidden="true"><i></i></span>
+        </button>
+        <a class="btn talk" href="#contact">Let's talk
+          <svg class="icon speech" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 16.9A8.6 8.6 0 0 1 2 11C2 6 6.5 2.5 12 2.5S22 6 22 11s-4.5 8.5-10 8.5q-2 0-4-.6L3.2 21Z" />
+            <circle cx="8" cy="11" r="1.1" />
+            <circle cx="12" cy="11" r="1.1" />
+            <circle cx="16" cy="11" r="1.1" />
+          </svg>
+        </a>
+      </div>
+      <button type="button" class="menu" aria-controls="nav" aria-expanded="false"
+        aria-label="Open navigation"><i></i><i></i></button>
+    </div>
+  </header>
+  <main id="main">
+    <section id="home" class="hero" aria-labelledby="name">
+      <div class="wrap stage">
+        <div class="intro">
+          <p class="role"><span aria-hidden="true">//</span> Full-Stack Developer</p>
+          <h1 id="name" aria-label="Aditya Gaur"><span><b>Aditya</b></span> <span><b>Gaur<i>.</i></b></span></h1>
+          <p class="summary">I build web apps with React, Node.js, and MongoDB, from ride booking to food discovery.</p>
+          <div class="actions">
+            <a class="btn primary explore" href="#projects">View projects<svg aria-hidden="true" class="icon">
+                <use href="#i-down" />
+              </svg></a>
+            <a class="btn resume-link" href="#resume"><span class="pages"><svg aria-hidden="true" class="icon">
+                  <use href="#i-file" />
+                </svg></span>Resume</a>
+          </div>
+        </div>
+        <div class="visual">
+          <div class="portrait" role="img" aria-label="A portrait of Aditya Gaur formed from dots">
+            <canvas width="818" height="818" aria-hidden="true"></canvas>
+            <noscript><img src="assets/images/halftone.png" width="818" height="818" alt=""></noscript>
+          </div>
+          <p class="status"><span></span>Available for remote work</p>
+        </div>
+        <div class="baseline">
+          <div class="socials" role="group" aria-label="Find me online">
+            <a href="https://github.com/Adityagaur7078" target="_blank" rel="noopener noreferrer" aria-label="GitHub"
+              title="GitHub"><svg aria-hidden="true" class="icon">
+                <use href="#i-github" />
+              </svg></a>
+            <a href="https://www.linkedin.com/in/aditya-gaur-b484412bb/" target="_blank" rel="noopener noreferrer"
+              aria-label="LinkedIn" title="LinkedIn"><svg aria-hidden="true" class="icon">
+                <use href="#i-linkedin" />
+              </svg></a>
+            <a href="https://leetcode.com/u/Aditya_decode/" target="_blank" rel="noopener noreferrer"
+              aria-label="LeetCode" title="LeetCode"><svg aria-hidden="true" class="icon">
+                <use href="#i-leetcode" />
+              </svg></a>
+            <a href="https://x.com/aditya_decode" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"
+              title="X (Twitter)"><svg aria-hidden="true" class="icon">
+                <use href="#i-x" />
+              </svg></a>
+          </div>
+          <a class="scroll-hint" href="#projects"><svg aria-hidden="true" class="icon">
+              <use href="#i-down" />
+            </svg>Scroll to explore</a>
+          <p><svg aria-hidden="true" class="icon">
+              <use href="#i-pin" />
+            </svg>Kotdwar, India <span class="divider"></span><time id="time">IST</time></p>
+        </div>
+      </div>
+    </section>
 
+    <section class="block wrap" id="projects" aria-labelledby="work-heading">
+      <h2 id="work-heading">Selected <b class="work-word">work<span>.</span><svg viewBox="0 0 164 16" aria-hidden="true"
+            preserveAspectRatio="none">
+            <path pathLength="1" stroke-width="4.2" d="M3 12 Q62 0 160 5" />
+            <path pathLength="1" stroke-width="2.5" d="M152 10 Q112 8 77 13" />
+          </svg></b></h2>
+      <div class="projects">
+        <article id="card-gati">
+          <div class="cover gati" aria-hidden="true">
+            <img src="assets/images/gati.svg" decoding="async" fetchpriority="low" width="800" height="485" alt="">
+            <svg class="trip" viewBox="0 0 800 485" focusable="false" aria-hidden="true">
+              <g transform="rotate(10 550 254)">
+                <path class="trip-path" d="M470 263 L509 192 Q517 178 531 184.6 L556 196.4 Q570 203 576.6 189 L607 125"
+                  fill="none" stroke="#0da681" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 1"
+                  pathLength="1" />
+                <g class="cab" transform="translate(470 263) rotate(-61.2)">
+                  <rect x="-27" y="-14" width="56" height="34" rx="10" fill="#102a2c" opacity=".23" />
+                  <path d="M-18-16h7m22 0h7m-36 32h7m22 0h7" stroke="#132123" stroke-width="5" stroke-linecap="round" />
+                  <rect x="-27" y="-15.5" width="54" height="31" rx="9" fill="#ffca37" stroke="#1c3536"
+                    stroke-width="2.8" />
+                  <path fill="#183538" d="M-16-12h26l7 4V8l-7 4h-26l-4-4V-8Z" />
+                  <path d="M9-10l5 3V7l-5 3Z" fill="#a6d8d4" />
+                  <rect x="-12" y="-9" width="19" height="18" rx="3" fill="#ffda5a" />
+                  <path stroke="#fffdf0" stroke-width="3.6" d="M23-10v6m0 8v6" />
+                  <path stroke="#b5382b" stroke-width="3" d="M-24-9v5m0 8v5" />
+                </g>
+              </g>
+            </svg>
+            <span>GATI</span>
+          </div>
+          <div class="project-content">
+            <div class="project-title">
+              <h3>GATI</h3><span class="mobile-label"><svg aria-hidden="true" class="icon">
+                  <use href="#i-phone" />
+                </svg>Mobile only</span>
+            </div>
+            <div class="project-views" role="radiogroup" aria-label="GATI details">
+              <input class="sr-only overview" type="radio" id="gati-overview" name="gati-view"
+                aria-controls="gati-summary" checked>
+              <label for="gati-overview">Overview</label>
+              <input class="sr-only notes" type="radio" id="gati-notes" name="gati-view"
+                aria-controls="gati-engineering">
+              <label for="gati-notes">Engineering notes</label>
+              <p id="gati-summary" class="overview-copy">A ride-booking web app designed for phones. Riders compare
+                fares across three vehicle types. Captains have a separate sign-in and onboarding flow.</p>
+              <p id="gati-engineering" class="notes-copy">I separated rider and captain routes. When registration
+                failed, I traced the request from Vercel to Render and fixed the API path and CORS settings.</p>
+            </div>
+            <ul class="tags" aria-label="GATI stack">
+              <li>React</li>
+              <li>Express</li>
+              <li>MongoDB</li>
+              <li>JWT</li>
+            </ul>
+            <div class="actions">
+              <a href="https://gati-tawny-tau.vercel.app/" class="btn demo" target="_blank" rel="noopener noreferrer"
+                aria-label="Live demo of GATI"><span class="demo-face"><svg aria-hidden="true" class="icon">
+                    <use href="#i-play" />
+                  </svg><span>Live demo</span></span></a>
+              <a href="https://github.com/Adityagaur7078/GATI" class="text-link" target="_blank"
+                rel="noopener noreferrer" aria-label="GATI on GitHub"><span class="source-glyph" aria-hidden="true"><svg
+                    class="icon">
+                    <use href="#i-github" />
+                  </svg><svg class="icon">
+                    <use href="#i-language" />
+                  </svg></span>Source code</a>
+            </div>
+          </div>
+        </article>
+        <article id="card-biteloop">
+          <div class="cover biteloop" aria-hidden="true">
+            <span>BiteLoop</span><img src="assets/images/burger.svg" decoding="async" fetchpriority="low" width="440"
+              height="360" alt="">
+          </div>
+          <div class="project-content">
+            <h3>BiteLoop</h3>
+            <div class="project-views" role="radiogroup" aria-label="BiteLoop details">
+              <input class="sr-only overview" type="radio" id="biteloop-overview" name="biteloop-view"
+                aria-controls="biteloop-summary" checked>
+              <label for="biteloop-overview">Overview</label>
+              <input class="sr-only notes" type="radio" id="biteloop-notes" name="biteloop-view"
+                aria-controls="biteloop-engineering">
+              <label for="biteloop-notes">Engineering notes</label>
+              <p id="biteloop-summary" class="overview-copy">A vertical feed of short food videos. People can like and
+                save dishes, and food partners can upload reels and manage their profiles.</p>
+              <p id="biteloop-engineering" class="notes-copy">I store videos in ImageKit and link likes and saves to
+                each user in MongoDB. That keeps saved dishes available when someone signs in on another device.</p>
+            </div>
+            <ul class="tags" aria-label="BiteLoop stack">
+              <li>React</li>
+              <li>Node.js</li>
+              <li>MongoDB</li>
+              <li>ImageKit</li>
+            </ul>
+            <div class="actions">
+              <a href="https://bite-loop.vercel.app/" class="btn demo" target="_blank" rel="noopener noreferrer"
+                aria-label="Live demo of BiteLoop"><span class="demo-face"><svg aria-hidden="true" class="icon">
+                    <use href="#i-play" />
+                  </svg><span>Live demo</span></span></a>
+              <a href="https://github.com/Adityagaur7078/BiteLoop" class="text-link" target="_blank"
+                rel="noopener noreferrer" aria-label="BiteLoop on GitHub"><span class="source-glyph"
+                  aria-hidden="true"><svg class="icon">
+                    <use href="#i-github" />
+                  </svg><svg class="icon">
+                    <use href="#i-language" />
+                  </svg></span>Source code</a>
+            </div>
+          </div>
+        </article>
+        <article id="card-javascript">
+          <div class="cover javascript" aria-hidden="true">
+            <img src="assets/images/mini-projects.svg" decoding="async" fetchpriority="low" width="792" height="480"
+              alt="">
+          </div>
+          <div class="project-content">
+            <h3>30 JavaScript Mini Projects</h3>
+            <div class="project-views" role="radiogroup" aria-label="30 JavaScript Mini Projects details">
+              <input class="sr-only overview" type="radio" id="javascript-overview" name="javascript-view"
+                aria-controls="javascript-summary" checked>
+              <label for="javascript-overview">Overview</label>
+              <input class="sr-only notes" type="radio" id="javascript-notes" name="javascript-view"
+                aria-controls="javascript-engineering">
+              <label for="javascript-notes">Engineering notes</label>
+              <p id="javascript-summary" class="overview-copy">A collection of small browser apps and games. Search for
+                a movie, check the weather in your city, track expenses, or test your typing speed.</p>
+              <p id="javascript-engineering" class="notes-copy">The weather app looks up coordinates before calling
+                Open-Meteo, so it can flag an unknown city separately from a network error. The expense tracker saves
+                entries in localStorage.</p>
+            </div>
+            <ul class="tags" aria-label="JavaScript mini-projects stack">
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>JavaScript</li>
+              <li>Fetch API</li>
+              <li>localStorage</li>
+            </ul>
+            <div class="actions">
+              <a href="https://javascript-mini-projects-seven-alpha.vercel.app/" class="btn demo" target="_blank"
+                rel="noopener noreferrer" aria-label="Live demo of 30 JavaScript Mini Projects"><span
+                  class="demo-face"><svg aria-hidden="true" class="icon">
+                    <use href="#i-play" />
+                  </svg><span>Live demo</span></span></a>
+              <a href="https://github.com/Adityagaur7078/HTML-CSS-JS-Project" class="text-link" target="_blank"
+                rel="noopener noreferrer" aria-label="JavaScript mini-projects on GitHub"><span class="source-glyph"
+                  aria-hidden="true"><svg class="icon">
+                    <use href="#i-github" />
+                  </svg><svg class="icon">
+                    <use href="#i-language" />
+                  </svg></span>Source code</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
 
-<section class="s" id="about"><div class="wrap"><p class="m" data-rv>About</p><h2 class="big">Logic underneath. Care on top.</h2>
-<div class="about"><div class="ab" data-rv><p>I'm a full-stack developer focused on building complete web applications, from React interfaces and Express APIs to database integration, authentication and deployment.</p><p>I enjoy understanding how the pieces fit together: how data moves through an application, how APIs are structured, how authentication is secured, and how a product behaves when real users interact with it.</p><p>I'm early in my engineering journey, continuously strengthening my fundamentals through hands-on projects, problem-solving and learning.</p></div>
-<div data-rv><ol class="now" aria-label="What I'm doing right now"><li><b>Building</b><span>Full-stack applications, from interface to deployment</span></li><li><b>Practising</b><span>Data structures and algorithms in Java and LeetCode</span></li><li><b>Exploring</b><span>Next.js, PostgreSQL, system design and open-source contribution</span></li></ol>
-<dl class="facts"><div><dt class="m">Based in</dt><dd>Kotdwar, Uttarakhand, India</dd></div><div><dt class="m">Education</dt><dd>BCA, University of Mysore (online), expected January 2029</dd></div></dl></div></div></div></section>
+    <section class="block wrap split about" id="about" aria-labelledby="about-heading">
+      <div>
+        <h2 id="about-heading">About me<span>.</span></h2>
+        <figure class="hills">
+          <svg class="landscape" width="560" height="192" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 560 192" fill="none">
+            <title>Foothills of Kotdwar</title>
+            <defs>
+              <linearGradient id="dusk" x2="0%" y2="100%">
+                <stop stop-color="#10110f" />
+                <stop offset=".50" stop-color="#263633" />
+                <stop offset="1" stop-color="#619077" />
+              </linearGradient>
+              <radialGradient id="aureole">
+                <stop stop-color="#faffc5" stop-opacity=".26" />
+                <stop offset="1" stop-color="#faffc5" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <g class="night-sky">
+              <path d="M0 0H560V192H0Z" fill="url(#dusk)" />
+              <g class="starlight" fill="#f8ffd1">
+                <circle cx="13" cy="8" r="1.65" />
+                <circle cx="96" cy="51" r=".95" />
+                <circle cx="179" cy="20" r=".95" />
+                <circle cx="262" cy="63" r=".95" />
+                <circle cx="345" cy="32" r=".95" />
+                <circle cx="428" cy="75" r=".95" />
+                <circle cx="511" cy="44" r="1.65" />
+                <circle cx="70" cy="13" r=".95" />
+                <circle cx="153" cy="56" r=".95" />
+                <circle cx="236" cy="25" r=".95" />
+                <circle cx="319" cy="68" r=".95" />
+                <circle cx="402" cy="37" r=".95" />
+                <circle cx="485" cy="80" r="1.65" />
+                <circle cx="44" cy="49" r=".95" />
+                <circle cx="127" cy="18" r=".95" />
+                <circle cx="210" cy="61" r=".95" />
+                <circle cx="293" cy="30" r=".95" />
+                <circle cx="376" cy="73" r=".95" />
+                <circle cx="459" cy="42" r="1.65" />
+                <circle cx="18" cy="11" r=".95" />
+                <circle cx="101" cy="54" r=".95" />
+                <circle cx="184" cy="23" r=".95" />
+                <circle cx="267" cy="66" r=".95" />
+                <circle cx="350" cy="35" r=".95" />
+                <circle cx="433" cy="78" r="1.65" />
+                <circle cx="516" cy="47" r=".95" />
+                <circle cx="75" cy="16" r=".95" />
+                <circle cx="158" cy="59" r=".95" />
+                <circle cx="241" cy="28" r=".95" />
+                <circle cx="324" cy="71" r=".95" />
+                <circle cx="407" cy="40" r="1.65" />
+                <circle cx="490" cy="9" r=".95" />
+              </g>
+              <circle cx="384" cy="64" r="93" fill="url(#aureole)" />
+            </g>
+            <circle class="moon" cx="384" cy="64" r="43" fill="#dae989" />
+            <g class="birds" stroke="#afbc91" stroke-opacity=".5" stroke-linecap="round">
+              <path d="m88 51q6-3 13 4 5-10 12-9m-57 24q4-2 8 3 2-6 7-7m70-34q5-2 9 3 3-7 9-7" />
+            </g>
+            <path
+              d="M0,127 4,125 8,120 12,113 16,111 20,112 24,110 28,106 32,103 36,102 40,98 44,92 48,89 52,93 56,96 60,95 64,94 68,95 72,97 76,96 80,95 84,95 88,96 92,93 96,87 100,84 104,84 108,83 112,80 116,78 120,79 124,77 128,71 132,68 136,71 140,75 144,75 148,71 152,70 156,68 160,64 164,59 168,58 172,60 176,59 180,54 184,50 188,49 192,47 196,43 200,41 204,42 208,42 212,37 216,32 220,32 224,37 228,40 232,42 236,46 240,51 244,53 248,52 252,53 256,58 260,59 264,56 268,53 272,53 276,52 280,51 284,52 288,57 292,64 296,67 300,66 304,68 308,73 312,75 316,76 320,79 324,84 328,87 332,85 336,84 340,87 344,91 348,92 352,93 356,97 360,100 364,99 368,95 372,94 376,96 380,96 384,93 388,91 392,90 396,88 400,84 404,82 408,84 412,86 416,82 420,78 424,77 428,77 432,74 436,71 440,71 444,72 448,68 452,62 456,58 460,58 464,57 468,53 472,51 476,50 480,50 484,49 488,49 492,53 496,59 500,61 504,59 508,56 512,55 516,51 520,46 524,44 528,46 532,45 536,39 540,34 544,33 548,32 552,28 556,25 560,25V192H0Z"
+              fill="#798a60" />
+            <polyline pathLength="1"
+              points="0,127 4,125 8,120 12,113 16,111 20,112 24,110 28,106 32,103 36,102 40,98 44,92 48,89 52,93 56,96 60,95 64,94 68,95 72,97 76,96 80,95 84,95 88,96 92,93 96,87 100,84 104,84 108,83 112,80 116,78 120,79 124,77 128,71 132,68 136,71 140,75 144,75 148,71 152,70 156,68 160,64 164,59 168,58 172,60 176,59 180,54 184,50 188,49 192,47 196,43 200,41 204,42 208,42 212,37 216,32 220,32 224,37 228,40 232,42 236,46 240,51 244,53 248,52 252,53 256,58 260,59 264,56 268,53 272,53 276,52 280,51 284,52 288,57 292,64 296,67 300,66 304,68 308,73 312,75 316,76 320,79 324,84 328,87 332,85 336,84 340,87 344,91 348,92 352,93 356,97 360,100 364,99 368,95 372,94 376,96 380,96 384,93 388,91 392,90 396,88 400,84 404,82 408,84 412,86 416,82 420,78 424,77 428,77 432,74 436,71 440,71 444,72 448,68 452,62 456,58 460,58 464,57 468,53 472,51 476,50 480,50 484,49 488,49 492,53 496,59 500,61 504,59 508,56 512,55 516,51 520,46 524,44 528,46 532,45 536,39 540,34 544,33 548,32 552,28 556,25 560,25"
+              stroke="#c6d694" stroke-width="1.25" />
+            <path
+              d="M0,75 4,75 8,73 12,75 16,80 20,84 24,84 28,85 32,88 36,90 40,89 44,90 48,95 52,100 56,101 60,99 64,100 68,101 72,100 76,98 80,99 84,102 88,101 92,96 96,95 100,100 104,104 108,106 112,107 116,111 120,114 124,113 128,112 132,116 136,122 140,122 144,118 148,115 152,114 156,111 160,106 164,104 168,106 172,106 176,101 180,96 184,95 188,94 192,91 196,88 200,88 204,91 208,91 212,88 216,88 220,92 224,95 228,95 232,96 236,99 240,99 244,97 248,96 252,100 256,105 260,105 264,104 268,104 272,106 276,105 280,104 284,106 288,111 292,112 296,109 300,108 304,110 308,112 312,112 316,112 320,113 324,114 328,110 332,105 336,104 340,107 344,106 348,103 352,103 356,105 360,106 364,104 368,105 372,111 376,115 380,115 384,115 388,117 392,120 396,119 400,120 404,125 408,130 412,130 416,128 420,129 424,133 428,135 432,132 436,130 440,131 444,129 448,123 452,118 456,118 460,119 464,117 468,114 472,114 476,114 480,110 484,106 488,106 492,109 496,109 500,105 504,103 508,103 512,102 516,98 520,96 524,98 528,99 532,94 536,89 540,87 544,88 548,86 552,83 556,82 560,83V192H0Z"
+              fill="#4d613d" />
+            <polyline pathLength="1"
+              points="0,75 4,75 8,73 12,75 16,80 20,84 24,84 28,85 32,88 36,90 40,89 44,90 48,95 52,100 56,101 60,99 64,100 68,101 72,100 76,98 80,99 84,102 88,101 92,96 96,95 100,100 104,104 108,106 112,107 116,111 120,114 124,113 128,112 132,116 136,122 140,122 144,118 148,115 152,114 156,111 160,106 164,104 168,106 172,106 176,101 180,96 184,95 188,94 192,91 196,88 200,88 204,91 208,91 212,88 216,88 220,92 224,95 228,95 232,96 236,99 240,99 244,97 248,96 252,100 256,105 260,105 264,104 268,104 272,106 276,105 280,104 284,106 288,111 292,112 296,109 300,108 304,110 308,112 312,112 316,112 320,113 324,114 328,110 332,105 336,104 340,107 344,106 348,103 352,103 356,105 360,106 364,104 368,105 372,111 376,115 380,115 384,115 388,117 392,120 396,119 400,120 404,125 408,130 412,130 416,128 420,129 424,133 428,135 432,132 436,130 440,131 444,129 448,123 452,118 456,118 460,119 464,117 468,114 472,114 476,114 480,110 484,106 488,106 492,109 496,109 500,105 504,103 508,103 512,102 516,98 520,96 524,98 528,99 532,94 536,89 540,87 544,88 548,86 552,83 556,82 560,83"
+              stroke="#a2b771" stroke-width="1.25" />
+            <path
+              d="M0,129 4,124 8,121 12,123 16,124 20,121 24,116 28,115 32,114 36,111 40,107 44,111 48,116 52,117 56,114 60,114 64,117 68,119 72,120 76,121 80,125 84,127 88,125 92,123 96,126 100,131 104,132 108,132 112,134 116,136 120,136 124,134 128,135 132,138 136,138 140,134 144,131 148,130 152,129 156,126 160,124 164,125 168,127 172,124 176,120 180,121 184,124 188,126 192,126 196,128 200,132 204,133 208,130 212,130 216,134 220,138 224,139 228,138 232,141 236,142 240,140 244,138 248,141 252,145 256,146 260,144 264,143 268,145 272,145 276,144 280,145 284,149 288,151 292,149 296,146 300,147 304,148 308,147 312,145 316,145 320,146 324,143 328,138 332,137 336,139 340,140 344,137 348,135 352,135 356,133 360,128 364,125 368,126 372,127 376,123 380,118 384,115 388,114 392,112 396,109 400,109 404,112 408,112 412,107 416,104 420,105 424,106 428,105 432,104 436,105 440,105 444,102 448,98 452,98 456,101 460,101 464,99 468,97 472,98 476,96 480,91 484,89 488,90 492,90 496,85 500,79 504,77 508,76 512,72 516,70 520,72 524,74 528,72 532,67 536,66 540,68 544,68 548,67 552,66 556,68 560,67V192H0Z"
+              fill="#35452b" />
+            <polyline pathLength="1"
+              points="0,129 4,124 8,121 12,123 16,124 20,121 24,116 28,115 32,114 36,111 40,107 44,111 48,116 52,117 56,114 60,114 64,117 68,119 72,120 76,121 80,125 84,127 88,125 92,123 96,126 100,131 104,132 108,132 112,134 116,136 120,136 124,134 128,135 132,138 136,138 140,134 144,131 148,130 152,129 156,126 160,124 164,125 168,127 172,124 176,120 180,121 184,124 188,126 192,126 196,128 200,132 204,133 208,130 212,130 216,134 220,138 224,139 228,138 232,141 236,142 240,140 244,138 248,141 252,145 256,146 260,144 264,143 268,145 272,145 276,144 280,145 284,149 288,151 292,149 296,146 300,147 304,148 308,147 312,145 316,145 320,146 324,143 328,138 332,137 336,139 340,140 344,137 348,135 352,135 356,133 360,128 364,125 368,126 372,127 376,123 380,118 384,115 388,114 392,112 396,109 400,109 404,112 408,112 412,107 416,104 420,105 424,106 428,105 432,104 436,105 440,105 444,102 448,98 452,98 456,101 460,101 464,99 468,97 472,98 476,96 480,91 484,89 488,90 492,90 496,85 500,79 504,77 508,76 512,72 516,70 520,72 524,74 528,72 532,67 536,66 540,68 544,68 548,67 552,66 556,68 560,67"
+              stroke="#829967" stroke-width="1.25" />
+            <path
+              d="M0,113 4,112 8,116 12,121 16,122 20,120 24,120 28,123 32,125 36,124 40,126 44,131 48,133 52,131 56,129 60,132 64,136 68,137 72,138 76,140 80,143 84,142 88,140 92,142 96,147 100,149 104,147 108,145 112,146 116,145 120,141 124,140 128,143 132,145 136,143 140,141 144,142 148,145 152,146 156,146 160,150 164,154 168,155 172,152 176,152 180,156 184,159 188,160 192,161 196,164 200,166 204,164 208,163 212,166 216,172 220,173 224,172 228,173 232,176 236,176 240,173 244,173 248,176 252,176 256,172 260,168 264,167 268,168 272,165 276,163 280,165 284,166 288,163 292,158 296,158 300,160 304,161 308,159 312,158 316,160 320,158 324,154 328,152 332,155 336,158 340,156 344,153 348,153 352,153 356,151 360,149 364,150 368,154 372,153 376,149 380,147 384,148 388,148 392,146 396,146 400,148 404,150 408,147 412,145 416,147 420,152 424,153 428,152 432,154 436,156 440,155 444,153 448,154 452,159 456,162 460,161 464,160 468,162 472,163 476,160 480,157 484,158 488,159 492,155 496,149 500,146 504,146 508,145 512,141 516,140 520,141 524,138 528,132 532,128 536,129 540,129 544,127 548,123 552,122 556,121 560,116V192H0Z"
+              fill="#1f281c" />
+            <polyline pathLength="1"
+              points="0,113 4,112 8,116 12,121 16,122 20,120 24,120 28,123 32,125 36,124 40,126 44,131 48,133 52,131 56,129 60,132 64,136 68,137 72,138 76,140 80,143 84,142 88,140 92,142 96,147 100,149 104,147 108,145 112,146 116,145 120,141 124,140 128,143 132,145 136,143 140,141 144,142 148,145 152,146 156,146 160,150 164,154 168,155 172,152 176,152 180,156 184,159 188,160 192,161 196,164 200,166 204,164 208,163 212,166 216,172 220,173 224,172 228,173 232,176 236,176 240,173 244,173 248,176 252,176 256,172 260,168 264,167 268,168 272,165 276,163 280,165 284,166 288,163 292,158 296,158 300,160 304,161 308,159 312,158 316,160 320,158 324,154 328,152 332,155 336,158 340,156 344,153 348,153 352,153 356,151 360,149 364,150 368,154 372,153 376,149 380,147 384,148 388,148 392,146 396,146 400,148 404,150 408,147 412,145 416,147 420,152 424,153 428,152 432,154 436,156 440,155 444,153 448,154 452,159 456,162 460,161 464,160 468,162 472,163 476,160 480,157 484,158 488,159 492,155 496,149 500,146 504,146 508,145 512,141 516,140 520,141 524,138 528,132 532,128 536,129 540,129 544,127 548,123 552,122 556,121 560,116"
+              stroke="#506941" stroke-width="1.25" />
+            <path d="M4 108l-3 7h6Z" fill="#1f281c" />
+            <path d="M8 105l-3 14h6Z" fill="#1f281c" />
+            <path d="M12 109l-3 15h6Z" fill="#1f281c" />
+            <path d="M16 118l-3 7h6Z" fill="#1f281c" />
+            <path d="M20 112l-3 11h6Z" fill="#1f281c" />
+            <path d="M24 107l-3 16h6Z" fill="#1f281c" />
+            <path d="M28 116l-3 10h6Z" fill="#1f281c" />
+            <path d="M32 120l-3 8h6Z" fill="#1f281c" />
+            <path d="M36 111l-3 16h6Z" fill="#1f281c" />
+            <path d="M40 116l-3 13h6Z" fill="#1f281c" />
+            <path d="M44 127l-3 7h6Z" fill="#1f281c" />
+            <path d="M48 123l-3 13h6Z" fill="#1f281c" />
+            <path d="M52 118l-3 16h6Z" fill="#1f281c" />
+            <path d="M56 124l-3 8h6Z" fill="#1f281c" />
+            <path d="M60 126l-3 9h6Z" fill="#1f281c" />
+            <path d="M64 123l-3 16h6Z" fill="#1f281c" />
+            <path d="M68 129l-3 11h6Z" fill="#1f281c" />
+            <path d="M72 134l-3 7h6Z" fill="#1f281c" />
+            <path d="M76 129l-3 14h6Z" fill="#1f281c" />
+            <path d="M80 131l-3 15h6Z" fill="#1f281c" />
+            <path d="M84 138l-3 7h6Z" fill="#1f281c" />
+            <path d="M88 132l-3 11h6Z" fill="#1f281c" />
+            <path d="M92 129l-3 16h6Z" fill="#1f281c" />
+            <path d="M96 140l-3 10h6Z" fill="#1f281c" />
+            <path d="M100 144l-3 8h6Z" fill="#1f281c" />
+            <path d="M104 134l-3 16h6Z" fill="#1f281c" />
+            <path d="M108 135l-3 13h6Z" fill="#1f281c" />
+            <path d="M112 142l-3 7h6Z" fill="#1f281c" />
+            <path d="M116 135l-3 13h6Z" fill="#1f281c" />
+            <path d="M120 128l-3 16h6Z" fill="#1f281c" />
+            <path d="M124 135l-3 8h6Z" fill="#1f281c" />
+            <path d="M128 137l-3 9h6Z" fill="#1f281c" />
+            <path d="M132 132l-3 16h6Z" fill="#1f281c" />
+            <path d="M136 135l-3 11h6Z" fill="#1f281c" />
+            <path d="M140 137l-3 7h6Z" fill="#1f281c" />
+            <path d="M144 131l-3 14h6Z" fill="#1f281c" />
+            <path d="M148 133l-3 15h6Z" fill="#1f281c" />
+            <path d="M152 142l-3 7h6Z" fill="#1f281c" />
+            <path d="M156 138l-3 11h6Z" fill="#1f281c" />
+            <path d="M160 137l-3 16h6Z" fill="#1f281c" />
+            <path d="M164 148l-3 9h6Z" fill="#1f281c" />
+            <path d="M168 150l-3 8h6Z" fill="#1f281c" />
+            <path d="M172 139l-3 16h6Z" fill="#1f281c" />
+            <path d="M176 142l-3 13h6Z" fill="#1f281c" />
+            <path d="M180 152l-3 7h6Z" fill="#1f281c" />
+            <path d="M184 149l-3 13h6Z" fill="#1f281c" />
+            <path d="M188 147l-3 16h6Z" fill="#1f281c" />
+            <path d="M192 156l-3 8h6Z" fill="#1f281c" />
+            <path d="M196 158l-3 9h6Z" fill="#1f281c" />
+            <path d="M200 153l-3 16h6Z" fill="#1f281c" />
+            <path d="M204 156l-3 11h6Z" fill="#1f281c" />
+            <path d="M208 159l-3 7h6Z" fill="#1f281c" />
+            <path d="M212 155l-3 14h6Z" fill="#1f281c" />
+            <path d="M216 160l-3 15h6Z" fill="#1f281c" />
+            <path d="M220 169l-3 7h6Z" fill="#1f281c" />
+            <path d="M224 164l-3 11h6Z" fill="#1f281c" />
+            <path d="M228 160l-3 16h6Z" fill="#1f281c" />
+            <path d="M232 170l-3 9h6Z" fill="#1f281c" />
+            <path d="M236 171l-3 8h6Z" fill="#1f281c" />
+            <path d="M240 160l-3 16h6Z" fill="#1f281c" />
+            <path d="M244 163l-3 13h6Z" fill="#1f281c" />
+            <path d="M248 172l-3 7h6Z" fill="#1f281c" />
+            <path d="M252 166l-3 13h6Z" fill="#1f281c" />
+            <path d="M256 159l-3 16h6Z" fill="#1f281c" />
+            <path d="M260 163l-3 8h6Z" fill="#1f281c" />
+            <path d="M264 161l-3 9h6Z" fill="#1f281c" />
+            <path d="M268 155l-3 16h6Z" fill="#1f281c" />
+            <path d="M272 157l-3 11h6Z" fill="#1f281c" />
+            <path d="M276 159l-3 7h6Z" fill="#1f281c" />
+            <path d="M280 153l-3 15h6Z" fill="#1f281c" />
+            <path d="M284 155l-3 14h6Z" fill="#1f281c" />
+            <path d="M288 159l-3 7h6Z" fill="#1f281c" />
+            <path d="M292 150l-3 11h6Z" fill="#1f281c" />
+            <path d="M296 145l-3 16h6Z" fill="#1f281c" />
+            <path d="M300 154l-3 9h6Z" fill="#1f281c" />
+            <path d="M304 156l-3 8h6Z" fill="#1f281c" />
+            <path d="M308 146l-3 16h6Z" fill="#1f281c" />
+            <path d="M312 148l-3 13h6Z" fill="#1f281c" />
+            <path d="M316 156l-3 7h6Z" fill="#1f281c" />
+            <path d="M320 148l-3 13h6Z" fill="#1f281c" />
+            <path d="M324 141l-3 16h6Z" fill="#1f281c" />
+            <path d="M328 147l-3 8h6Z" fill="#1f281c" />
+            <path d="M332 149l-3 9h6Z" fill="#1f281c" />
+            <path d="M336 145l-3 16h6Z" fill="#1f281c" />
+            <path d="M340 148l-3 11h6Z" fill="#1f281c" />
+            <path d="M344 149l-3 7h6Z" fill="#1f281c" />
+            <path d="M348 141l-3 15h6Z" fill="#1f281c" />
+            <path d="M352 142l-3 14h6Z" fill="#1f281c" />
+            <path d="M356 147l-3 7h6Z" fill="#1f281c" />
+            <path d="M360 141l-3 11h6Z" fill="#1f281c" />
+            <path d="M364 137l-3 16h6Z" fill="#1f281c" />
+            <path d="M368 148l-3 9h6Z" fill="#1f281c" />
+            <path d="M372 148l-3 8h6Z" fill="#1f281c" />
+            <path d="M376 136l-3 16h6Z" fill="#1f281c" />
+            <path d="M380 137l-3 13h6Z" fill="#1f281c" />
+            <path d="M384 144l-3 7h6Z" fill="#1f281c" />
+            <path d="M388 138l-3 13h6Z" fill="#1f281c" />
+            <path d="M392 133l-3 16h6Z" fill="#1f281c" />
+            <path d="M396 141l-3 8h6Z" fill="#1f281c" />
+            <path d="M400 141l-3 10h6Z" fill="#1f281c" />
+            <path d="M404 137l-3 16h6Z" fill="#1f281c" />
+            <path d="M408 139l-3 11h6Z" fill="#1f281c" />
+            <path d="M412 141l-3 7h6Z" fill="#1f281c" />
+            <path d="M416 135l-3 15h6Z" fill="#1f281c" />
+            <path d="M420 141l-3 14h6Z" fill="#1f281c" />
+            <path d="M424 149l-3 7h6Z" fill="#1f281c" />
+            <path d="M428 144l-3 11h6Z" fill="#1f281c" />
+            <path d="M432 141l-3 16h6Z" fill="#1f281c" />
+            <path d="M436 150l-3 9h6Z" fill="#1f281c" />
+            <path d="M440 150l-3 8h6Z" fill="#1f281c" />
+            <path d="M444 140l-3 16h6Z" fill="#1f281c" />
+            <path d="M448 145l-3 12h6Z" fill="#1f281c" />
+            <path d="M452 155l-3 7h6Z" fill="#1f281c" />
+            <path d="M456 152l-3 13h6Z" fill="#1f281c" />
+            <path d="M460 148l-3 16h6Z" fill="#1f281c" />
+            <path d="M464 155l-3 8h6Z" fill="#1f281c" />
+            <path d="M468 155l-3 10h6Z" fill="#1f281c" />
+            <path d="M472 150l-3 16h6Z" fill="#1f281c" />
+            <path d="M476 152l-3 11h6Z" fill="#1f281c" />
+            <path d="M480 153l-3 7h6Z" fill="#1f281c" />
+            <path d="M484 146l-3 15h6Z" fill="#1f281c" />
+            <path d="M488 148l-3 14h6Z" fill="#1f281c" />
+            <path d="M492 151l-3 7h6Z" fill="#1f281c" />
+            <path d="M496 140l-3 12h6Z" fill="#1f281c" />
+            <path d="M500 133l-3 16h6Z" fill="#1f281c" />
+            <path d="M504 140l-3 9h6Z" fill="#1f281c" />
+            <path d="M508 140l-3 8h6Z" fill="#1f281c" />
+            <path d="M512 128l-3 16h6Z" fill="#1f281c" />
+            <path d="M516 131l-3 12h6Z" fill="#1f281c" />
+            <path d="M520 137l-3 7h6Z" fill="#1f281c" />
+            <path d="M524 128l-3 13h6Z" fill="#1f281c" />
+            <path d="M528 120l-3 15h6Z" fill="#1f281c" />
+            <path d="M532 124l-3 7h6Z" fill="#1f281c" />
+            <path d="M536 122l-3 10h6Z" fill="#1f281c" />
+            <path d="M540 116l-3 16h6Z" fill="#1f281c" />
+            <path d="M544 120l-3 10h6Z" fill="#1f281c" />
+            <path d="M548 119l-3 7h6Z" fill="#1f281c" />
+            <path d="M552 110l-3 15h6Z" fill="#1f281c" />
+            <path d="M556 110l-3 14h6Z" fill="#1f281c" />
+          </svg>
+          <figcaption><svg aria-hidden="true" class="icon">
+              <use href="#i-pin" />
+            </svg>Kotdwar, Uttarakhand, India</figcaption>
+        </figure>
+      </div>
+      <div class="story">
+        <p>I started with small JavaScript apps. Now I build both sides of a web application.</p>
+        <p>In GATI, I worked on what happens after a rider picks a destination. I connected the location search to a
+          distance lookup, then used that distance to show fares for three different rides.</p>
+        <p>For BiteLoop, I built the video feed from both ends. Food partners can upload a reel, and viewers can save a
+          dish to find it again later.</p>
+        <dl class="facts">
+          <div>
+            <dt>Studying</dt>
+            <dd>BCA, University of Mysore<br><span>Online · Expected Jan 2029</span></dd>
+          </div>
+          <div>
+            <dt>Outside my projects</dt>
+            <dd>Java problem solving<br><span>Open-source contributions</span></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
 
+    <section class="block wrap" id="stack" aria-labelledby="stack-heading">
+      <h2 id="stack-heading">Tools I work with<span>.</span></h2>
+      <dl class="stack">
+        <div>
+          <dt><svg aria-hidden="true" class="icon">
+              <use href="#i-language" />
+            </svg>Languages</dt>
+          <dd><span>JavaScript</span> <span>TypeScript</span> <span>Java</span> <span>HTML</span> <span>CSS</span></dd>
+        </div>
+        <div>
+          <dt><svg aria-hidden="true" class="icon">
+              <use href="#i-frontend" />
+            </svg>Frontend</dt>
+          <dd><span>React</span> <span>Next.js</span> <span>Vite</span> <span>React Router</span> <span>Context
+              API</span> <span>Tailwind CSS</span> <span>Axios</span> <span>EJS</span></dd>
+        </div>
+        <div>
+          <dt><svg aria-hidden="true" class="icon">
+              <use href="#i-backend" />
+            </svg>Backend</dt>
+          <dd><span>Node.js</span> <span>Express</span> <span>REST APIs</span> <span>JWT</span> <span>bcrypt</span>
+            <span>Multer</span> <span>role-based access control</span></dd>
+        </div>
+        <div>
+          <dt><svg aria-hidden="true" class="icon">
+              <use href="#i-database" />
+            </svg>Data & media</dt>
+          <dd><span>MongoDB</span> <span>MongoDB Atlas</span> <span>Mongoose</span> <span>Redis</span>
+            <span>ImageKit</span></dd>
+        </div>
+        <div>
+          <dt><svg aria-hidden="true" class="icon">
+              <use href="#i-git" />
+            </svg>Tools & deployment</dt>
+          <dd><span>Git</span> <span>GitHub Actions</span> <span>Postman</span> <span>VS Code</span> <span>Docker</span>
+            <span>Linux</span> <span>Vercel</span> <span>Render</span> <span>Amazon EC2</span></dd>
+        </div>
+        <div>
+          <dt><svg aria-hidden="true" class="icon">
+              <use href="#i-book" />
+            </svg>Learning now</dt>
+          <dd><span>PostgreSQL</span> <span>system design</span> <span>open-source workflows</span></dd>
+        </div>
+      </dl>
+    </section>
 
-<section class="s" id="stack"><div class="wrap"><p class="m" data-rv>Stack</p><h2 class="big" style="margin-bottom:clamp(28px,4vw,48px)">Tools I work with.</h2>
-<p class="lg" data-rv><span class="dot" aria-hidden="true"></span>Every technology below is one I list in my skills. The last group is what I am still learning.</p><div class="sg"><div data-rv><h3>Languages</h3><ul><li class="on">HTML</li><li class="on">CSS</li><li class="on">JavaScript</li><li class="on">TypeScript</li><li class="on">Java</li></ul></div><div data-rv><h3>Frontend</h3><ul><li class="on">React.js</li><li class="on">Vite</li><li class="on">React Router</li><li class="on">Context API</li><li class="on">Tailwind CSS</li><li class="on">Axios</li></ul></div><div data-rv><h3>Backend</h3><ul><li class="on">Node.js</li><li class="on">Express.js</li><li class="on">REST APIs</li><li class="on">JWT</li><li class="on">bcrypt</li></ul></div><div data-rv><h3>Database</h3><ul><li class="on">MongoDB</li><li class="on">MongoDB Atlas</li><li class="on">Mongoose</li></ul></div><div data-rv><h3>Cloud and media</h3><ul><li class="on">Amazon EC2</li><li class="on">ImageKit</li></ul></div><div data-rv><h3>Tools</h3><ul><li class="on">Git</li><li class="on">GitHub</li><li class="on">VS Code</li><li class="on">Postman</li><li class="on">Vercel</li><li class="on">Render</li></ul></div><div data-rv><h3>Computer science</h3><ul><li class="on">Data structures and algorithms</li><li class="on">Object-oriented programming</li><li class="on">Problem solving</li><li class="on">Database fundamentals</li></ul></div><div class="lr" data-rv><h3>Currently learning</h3><ul><li class="on">Next.js</li><li class="on">PostgreSQL</li><li class="on">System design</li><li class="on">Open-source contribution</li></ul></div></div></div></section>
+    <section class="block wrap split resume" id="resume" aria-labelledby="resume-heading">
+      <div>
+        <h2 id="resume-heading">Resume<span>.</span></h2>
+        <p>My education, technical skills, and development experience on one page.</p>
+        <div class="actions">
+          <a class="btn primary download" href="assets/resume/Aditya-Gaur-Resume.pdf" download="Aditya-Gaur-Resume.pdf"
+            aria-label="Download PDF">
+            <span class="dl-idle"><svg aria-hidden="true" class="icon">
+                <use href="#i-file" />
+              </svg>Download PDF</span>
+            <span class="dl-track" aria-hidden="true"><span></span></span>
+            <span class="dl-result" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24">
+                <path d="m4 12 5 5L20 6" pathLength="1" />
+              </svg>
+              <span>PDF ready</span>
+            </span>
+          </a>
+          <span class="sr-only download-status" role="status"></span>
+          <a class="btn open-pdf" href="assets/resume/Aditya-Gaur-Resume.pdf" target="_blank" rel="noopener noreferrer">
+            <span class="file-stack" aria-hidden="true">
+              <svg class="file-back" viewBox="0 0 24 26">
+                <rect x="4" y="3" width="16" height="20" rx="2" />
+              </svg>
+              <svg class="file-front" viewBox="0 0 24 26">
+                <path d="M4 5q0-2 2-2h8l6 6v12q0 2-2 2H6q-2 0-2-2Z" />
+                <path d="M14 3v6h6" />
+                <path class="writing" pathLength="1" d="M8 13h8m-8 4h5" />
+              </svg>
+            </span><span class="pdf-state" role="status" aria-live="polite">Open PDF</span>
+          </a>
+        </div>
+      </div>
+      <a class="paper" href="assets/resume/Aditya-Gaur-Resume.pdf" target="_blank" rel="noopener noreferrer"
+        aria-label="See the full resume">
+        <img src="assets/images/resume-preview.webp" width="1224" height="1584" loading="lazy" decoding="async"
+          alt="Preview of Aditya Gaur's full-stack developer resume">
+        <svg class="trace" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <rect x=".6" y=".6" width="98.8" height="98.8" rx="4" pathLength="1" />
+        </svg>
+        <span><svg aria-hidden="true" class="icon">
+            <use href="#i-zoom" />
+          </svg>View resume</span>
+      </a>
+    </section>
 
+    <section class="block contact" id="contact" aria-labelledby="contact-heading">
+      <div class="wrap">
+        <h2 id="contact-heading">Let's talk<span>.</span></h2>
+        <p>I'm looking for remote full-stack internships and developer roles.</p>
+        <div class="email">
+          <a href="mailto:adityagaur7078@gmail.com">adityagaur7078@gmail.com</a>
+          <button type="button" aria-label="Copy email address" title="Copy email address" hidden><svg
+              aria-hidden="true" class="icon">
+              <use href="#i-copy" />
+            </svg></button>
+          <span role="status"></span>
+        </div>
+        <div class="socials" role="group" aria-label="Social profiles">
+          <a href="https://github.com/Adityagaur7078" target="_blank" rel="noopener noreferrer" aria-label="GitHub"
+            title="GitHub"><svg aria-hidden="true" class="icon">
+              <use href="#i-github" />
+            </svg></a>
+          <a href="https://www.linkedin.com/in/aditya-gaur-b484412bb/" target="_blank" rel="noopener noreferrer"
+            aria-label="LinkedIn" title="LinkedIn"><svg aria-hidden="true" class="icon">
+              <use href="#i-linkedin" />
+            </svg></a>
+          <a href="https://leetcode.com/u/Aditya_decode/" target="_blank" rel="noopener noreferrer"
+            aria-label="LeetCode" title="LeetCode"><svg aria-hidden="true" class="icon">
+              <use href="#i-leetcode" />
+            </svg></a>
+          <a href="https://x.com/aditya_decode" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"
+            title="X (Twitter)"><svg aria-hidden="true" class="icon">
+              <use href="#i-x" />
+            </svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <p>© 2026 Aditya Gaur</p>
+    <a href="#home">Back to top</a>
+  </footer>
+  <dialog aria-labelledby="viewer-title">
+    <div class="viewer-window">
+      <div class="viewer-head">
+        <h2 id="viewer-title"></h2>
+        <a href="#projects" target="_blank" rel="noopener noreferrer">Open in new tab</a>
+        <button type="button" aria-label="Close preview" autofocus><svg aria-hidden="true" class="icon">
+            <use href="#i-close" />
+          </svg></button>
+      </div>
+      <div class="viewer-body"></div>
+      <span class="phone-bar" aria-hidden="true"></span>
+    </div>
+  </dialog>
+</body>
 
-<section class="s" id="resume" aria-labelledby="t-resume"><div class="wrap"><p class="m" data-rv>Resume</p><h2 class="big" id="t-resume">The formal version.</h2>
-<nav class="rlinks" data-rv aria-label="Links from my resume">
-<a href="mailto:adityagaur7078@gmail.com">Email</a>
-<a href="https://github.com/Adityagaur7078" target="_blank" rel="noopener noreferrer">GitHub</a>
-<a href="https://www.linkedin.com/in/aditya-gaur-b484412bb/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-<a href="https://x.com/aditya_decode" target="_blank" rel="noopener noreferrer">X</a>
-<a href="https://leetcode.com/u/Aditya_decode/" target="_blank" rel="noopener noreferrer">LeetCode</a>
-<a href="https://gati-tawny-tau.vercel.app/" target="_blank" rel="noopener noreferrer">GATI live demo</a>
-<a href="https://github.com/Adityagaur7078/GATI" target="_blank" rel="noopener noreferrer">GATI repository</a>
-<a href="https://bite-loop.vercel.app/" target="_blank" rel="noopener noreferrer">BiteLoop live demo</a>
-<a href="https://github.com/Adityagaur7078/BiteLoop" target="_blank" rel="noopener noreferrer">BiteLoop repository</a>
-</nav>
-<div class="frame rframe" data-rv><div class="bar"><i></i><i></i><i></i><span class="m">Aditya-Gaur-Resume.pdf</span></div><iframe id="resume-pdf" class="rpdf-in" title="Aditya Gaur resume (PDF)" loading="lazy"></iframe></div>
-<div class="pl" data-rv><button class="btn p dlb" type="button">Download PDF</button><a class="btn" href="assets/resume/Aditya-Gaur-Resume.pdf" target="_blank" rel="noopener" aria-label="Open resume PDF in a new tab">Open PDF ↗</a></div>
-<p class="m note dlm" role="status"></p></div></section>
-
-
-<section class="s" id="contact"><div class="wrap"><p class="m" data-rv>Contact</p><h2 class="big">Room for the next build.</h2>
-<p class="m dc" data-rv>Direct contact</p><a class="mail" data-rv href="mailto:adityagaur7078@gmail.com">adityagaur7078@gmail.com</a>
-<div class="cx" data-rv><a target="_blank" class="btn" href="https://github.com/Adityagaur7078" rel="me noopener noreferrer">GitHub</a><a target="_blank" class="btn" href="https://www.linkedin.com/in/aditya-gaur-b484412bb/" rel="me noopener noreferrer">LinkedIn</a><a target="_blank" class="btn" href="https://x.com/aditya_decode" rel="me noopener noreferrer">X</a><a target="_blank" class="btn" href="https://leetcode.com/u/Aditya_decode/" rel="me noopener noreferrer">LeetCode</a></div>
-</div></section>
-</main>
-
-
-
-<footer class="m"><div class="fw"><div class="wm" aria-hidden="true"><span class="l" data-split>Aditya Gaur</span></div><div class="fr2"><span>Kotdwar local time <time id="tm">--:--</time></span><span>&copy; 2026 Aditya Gaur</span><a href="#home">Back to top <span aria-hidden="true">&uarr;</span></a></div></div></footer>
-
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="js/portrait-data.js"></script>
-<script src="js/main.js"></script></body></html>
+</html>
