@@ -1,6 +1,8 @@
+import { assertSecurity } from './security.mjs';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { runInNewContext, Script } from 'node:vm';
+assertSecurity();
 const base = new URL('../', import.meta.url);
 const site = existsSync(new URL('dist/index.html', base)) ? new URL('dist/', base) : base;
 const read = p => readFileSync(new URL(p, site), 'utf8');

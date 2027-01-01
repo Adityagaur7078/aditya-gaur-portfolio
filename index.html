@@ -3,6 +3,8 @@
 
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'sha256-uQm/wyhB45yOE5+w2N11MJ9UC8ZqIdo3ycagQ+oKOsg=' 'sha256-yUER0+hkA2MxlNOQohiDoejEvwcJNI9sj6vtk8Xq67M='; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; img-src 'self'; font-src 'self'; connect-src 'self'; frame-src https://gati-tawny-tau.vercel.app https://bite-loop.vercel.app https://javascript-mini-projects-seven-alpha.vercel.app">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#10110f">
   <title>Aditya Gaur — Full-Stack Developer</title>
@@ -698,7 +700,8 @@
             </span>
           </a>
           <span class="sr-only download-status" role="status"></span>
-          <a class="btn open-pdf" href="assets/resume/Aditya-Gaur-Resume.pdf" target="_blank" rel="noopener noreferrer">
+          <a class="btn open-pdf" aria-label="Open PDF" href="assets/resume/Aditya-Gaur-Resume.pdf" target="_blank"
+            rel="noopener noreferrer">
             <span class="file-stack" aria-hidden="true">
               <svg class="file-back" viewBox="0 0 24 26">
                 <rect x="4" y="3" width="16" height="20" rx="2" />

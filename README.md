@@ -1,91 +1,90 @@
-# Aditya-Gaur-Portfolio
+# Aditya Gaur | Full-Stack Developer
 
-![Version](https://img.shields.io/badge/version-1.0.0-blue)
+![Version](https://img.shields.io/badge/version-1.1.0-blue)
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
 ![GSAP](https://img.shields.io/badge/GSAP-88CE02?logo=greensock&logoColor=black)
 ![Vercel](https://img.shields.io/badge/Vercel-000000?logo=vercel&logoColor=white)
 
-A modern, responsive developer portfolio showcasing my projects, technical skills, engineering approach, and resume.
+[Visit my portfolio](https://aditya-gaur-portfolio-seven.vercel.app/)
 
-Built with vanilla JavaScript, GSAP, and Motion, with a focus on performance, accessibility, responsive design, and interactive user experiences.
+I built this portfolio to show how I approach full-stack development. Each project pairs a live demo with engineering notes about a decision I made or a problem I solved.
 
-## Live Demo
+## Featured Projects
 
-[Visit Portfolio](https://aditya-gaur-portfolio-seven.vercel.app/)
+| Project                     | What it does                                                                                | Links                                                                                                                            |
+| --------------------------- | ------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| GATI                        | A mobile ride-booking app with fare comparisons and separate flows for riders and captains. | [Demo](https://gati-tawny-tau.vercel.app/) · [Code](https://github.com/Adityagaur7078/GATI)                                      |
+| BiteLoop                    | A food discovery app where people save dishes and food partners publish short videos.       | [Demo](https://bite-loop.vercel.app/) · [Code](https://github.com/Adityagaur7078/BiteLoop)                                       |
+| 30 JavaScript Mini Projects | Browser apps and games, including a weather app, an expense tracker and a typing test.      | [Demo](https://javascript-mini-projects-seven-alpha.vercel.app/) · [Code](https://github.com/Adityagaur7078/HTML-CSS-JS-Project) |
 
-## Features
+## How the Portfolio Works
 
-- Responsive and interactive user interface.
-- Dark and light themes with persistent preferences.
-- GSAP-powered animations and transitions.
-- Motion-powered scroll animations.
-- Dynamic canvas-based portrait.
-- Interactive project showcases and embedded live demos.
-- Integrated resume viewer and download functionality.
-- Reduced-motion accessibility support.
-- Self-hosted fonts and locally bundled libraries.
-- No mandatory build step.
+- **Portrait** — The opening animation turns a dotted code symbol into my portrait using GSAP and the Canvas API.
+- **Navigation** — Motion tracks scroll position to animate details like the car on GATI’s route. The site respects reduced-motion preferences.
+- **Project previews** — GATI opens in a phone-sized viewer. BiteLoop and the JavaScript projects use a wider layout.
+- **Themes** — The site starts in dark mode and remembers the visitor’s choice in local storage.
+- **Resume** — Visitors can zoom in, open the PDF in a new tab or download it.
 
 ## Tech Stack
 
-- HTML5
-- CSS3
-- JavaScript (ES6+)
-- GSAP
-- Motion
-- Canvas API
-- SVG
-- Node.js & npm
-- Vercel
+I used HTML, CSS, vanilla JavaScript, Canvas and SVG for the interface, GSAP and Motion for animation, and Node.js for local development and build tools. Vercel hosts the static site.
 
-## Getting Started
+## Run Locally
 
-Clone the repository:
+Use Node.js 22.2 or newer and npm.
 
 ```bash
-git clone https://github.com/Adityagaur7078/Aditya-Gaur-Portfolio.git
-cd Aditya-Gaur-Portfolio
-```
-
-Install dependencies and start the local server:
-
-```bash
-npm ci
+git clone https://github.com/Adityagaur7078/aditya-gaur-portfolio.git
+cd aditya-gaur-portfolio
 npm start
 ```
 
-Open `http://localhost:3000` in your browser.
+Open [http://127.0.0.1:3000](http://127.0.0.1:3000).
 
-Alternatively, open `index.html` directly in a modern browser.
+The repository includes the browser libraries and fonts, so you can start, check and build the site without installing dependencies. Live demos require an internet connection.
 
 ## Available Commands
 
-| Command | Description |
-| --- | --- |
-| `npm start` | Start the local server |
-| `npm run check` | Run project validation |
-| `npm run preview` | Generate a standalone HTML preview |
-| `npm run portrait` | Regenerate the fallback portrait |
-| `npm run vendor` | Rebuild the optimized vendor library |
+| Command            | Purpose                                                                        |
+| ------------------ | ------------------------------------------------------------------------------ |
+| `npm start`        | Start the local server with the configured security headers.                   |
+| `npm run check`    | Validate assets, scripts, animations, demo restrictions and security settings. |
+| `npm run build`    | Copy approved public files into `public-build/`.                               |
+| `npm run preview`  | Generate a standalone HTML file with embedded assets and resume.               |
+| `npm run policy`   | Regenerate the page security policy and `vercel.json`.                         |
+| `npm run portrait` | Regenerate the fallback portrait from the dot data.                            |
+| `npm run vendor`   | Rebuild the Motion bundle. Run `npm ci` first.                                 |
 
-Node.js 22.2 or newer is required for development utilities.
+## Security and Deployment
 
-## Deployment
+Version 1.1.0 adds a Content Security Policy, sandboxed demo previews and a production build that publishes only approved files.
 
-The portfolio is deployed on Vercel as a static website without a mandatory build step.
+Each demo loads after a visitor clicks **Live demo**. The viewer also offers **Open in new tab**.
 
-## Third-Party Libraries
+Before deploying, run these checks from the project root.
 
-GSAP, Motion, Space Grotesk, and DM Sans retain their respective third-party licenses and notices.
+```bash
+npm run check
+npm run build
+```
+
+Vercel uses `vercel.json` to run `node tools/build.mjs`, serve `public-build/` and apply HTTP security headers.
+
+Keep `tools/` and `vercel.json` in Git. The generated `public-build/` directory is ignored.
+
+If you change inline scripts or approved demo origins, review the changes and run `npm run policy` before the checks.
+
+This command rewrites `vercel.json`, so maintain custom headers in `tools/security.mjs`.
+
+## Third-Party Credits
+
+The bundled GSAP and Motion files retain their license notices. The Space Grotesk and DM Sans font licenses are in `assets/fonts/`.
 
 ## Connect with Me
 
-- [GitHub](https://github.com/Adityagaur7078)
-- [LinkedIn](https://www.linkedin.com/in/aditya-gaur-b484412bb/)
-- [LeetCode](https://leetcode.com/u/Aditya_decode/)
-- [Portfolio](https://aditya-gaur-portfolio-seven.vercel.app/)
+[GitHub](https://github.com/Adityagaur7078) · [LinkedIn](https://www.linkedin.com/in/aditya-gaur-b484412bb/) · [LeetCode](https://leetcode.com/u/Aditya_decode/) · [Portfolio](https://aditya-gaur-portfolio-seven.vercel.app/)
 
 ---
 

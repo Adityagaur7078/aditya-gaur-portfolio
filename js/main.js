@@ -595,7 +595,7 @@ function openPdf() {
 // Measure the received PDF bytes when a length is available. Otherwise use
 // an indeterminate state. A browser doesn't tell us when a disk write finishes.
 async function readResume(url, report, signal) {
-  const response = await fetch(url, { signal });
+  const response = await fetch(url, { signal, redirect: 'error', referrerPolicy: 'no-referrer' });
   if (!response.ok) throw Error('PDF unavailable');
   const length = Number(response.headers.get('Content-Length'));
   const reader = response.body?.getReader();
@@ -863,16 +863,24 @@ function viewers() {
     });
     return img;
   }
+  // Only embed the three configured, cross-origin apps. Keep browser storage
+  // available to the demos without giving a same-origin page this sandbox.
+  const demos = new Map([
+    ['card-gati', 'https://gati-tawny-tau.vercel.app/'],
+    ['card-biteloop', 'https://bite-loop.vercel.app/'],
+    ['card-javascript', 'https://javascript-mini-projects-seven-alpha.vercel.app/']
+  ]);
   for (const link of all('.demo,.paper')) {
     link.setAttribute('aria-haspopup', 'dialog');
     link.addEventListener('click', event => {
       if (!plainClick(event)) return;
       event.preventDefault();
       if (dialog.open || source) return;
-      source = link;
-      changed = false;
       const resume = link.classList.contains('paper');
       const article = link.closest('article');
+      if (!resume && (link.href !== demos.get(article?.id) || link.origin === location.origin)) return;
+      source = link;
+      changed = false;
       const name = resume ? 'Resume' : $('h3', article).textContent;
       title.textContent = name;
       dialog.classList.toggle('phone', article?.id === 'card-gati');
@@ -884,6 +892,8 @@ function viewers() {
         const frame = document.createElement('iframe');
         frame.title = name + ' live demo';
         frame.referrerPolicy = 'no-referrer';
+        frame.setAttribute('sandbox', 'allow-scripts allow-forms allow-same-origin');
+        frame.allow = "camera 'none'; microphone 'none'; geolocation 'none'; payment 'none'; usb 'none'; clipboard-read 'none'; clipboard-write 'none'";
         frame.src = link.href;
         body.replaceChildren(frame);
       }

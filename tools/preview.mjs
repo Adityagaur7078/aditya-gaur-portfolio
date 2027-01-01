@@ -1,6 +1,8 @@
+import { applyMeta, assertSecurity } from './security.mjs';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { Script } from 'node:vm';
 import assert from 'node:assert/strict';
+assertSecurity();
 const base = new URL('../', import.meta.url);
 const site = existsSync(new URL('dist/index.html', base)) ? new URL('dist/', base) : base;
 const read = p => readFileSync(new URL(p, site));
@@ -24,5 +26,6 @@ assert(!/<\/script/i.test(script));
 html = html.replace('</body>', () => '<script>\n' + script + '\n</script>\n</body>')
   .replaceAll(/assets\/(?:images|fonts)\/[\w.-]+\.(?:svg|webp|png|woff2)/g, p => dataURL(p));
 assert(!html.includes('assets/') && !html.includes('src="js/') && !html.includes('src="vendor/'));
-writeFileSync(process.argv[2] || 'Aditya-Gaur-Preview-v11.html', html);
+html = applyMeta(html, true);
+writeFileSync(process.argv[2] || 'Aditya-Gaur-Preview-v12.html', html);
 console.log('Standalone preview generated.');
