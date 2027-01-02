@@ -1,3 +1,12 @@
 node_modules/
 .sites-runtime/
+.vercel/
+.env
+.env.*
+!.env.example
+.npmrc
+*.pem
+*.key
 public-build/
+Aditya-Gaur-Preview-*.html
+*.zip

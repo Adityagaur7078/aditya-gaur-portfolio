@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'sha256-uQm/wyhB45yOE5+w2N11MJ9UC8ZqIdo3ycagQ+oKOsg=' 'sha256-yUER0+hkA2MxlNOQohiDoejEvwcJNI9sj6vtk8Xq67M='; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; img-src 'self'; font-src 'self'; connect-src 'self'; frame-src https://gati-tawny-tau.vercel.app https://bite-loop.vercel.app https://javascript-mini-projects-seven-alpha.vercel.app">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'sha256-uQm/wyhB45yOE5+w2N11MJ9UC8ZqIdo3ycagQ+oKOsg=' 'sha256-yUER0+hkA2MxlNOQohiDoejEvwcJNI9sj6vtk8Xq67M='; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; img-src 'self'; font-src 'self'; connect-src 'self' https://api.github.com/users/Adityagaur7078 https://api.github.com/users/Adityagaur7078/repos; frame-src https://gati-tawny-tau.vercel.app https://bite-loop.vercel.app https://javascript-mini-projects-seven-alpha.vercel.app">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#10110f">
@@ -15,7 +15,7 @@
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/images/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/styles.css?v=20270102-3">
   <link rel="preload" as="image" href="assets/images/wave.svg">
   <script
     type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Aditya Gaur","jobTitle":"Full-Stack Developer","email":"mailto:adityagaur7078@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Kotdwar","addressRegion":"Uttarakhand","addressCountry":"IN"},"knowsAbout":["JavaScript","TypeScript","React","Node.js","Express","MongoDB","Java"],"affiliation":{"@type":"CollegeOrUniversity","name":"University of Mysore"},"sameAs":["https://github.com/Adityagaur7078","https://www.linkedin.com/in/aditya-gaur-b484412bb/","https://leetcode.com/u/Aditya_decode/","https://x.com/aditya_decode"]}</script>
@@ -38,8 +38,9 @@
   <script defer src="vendor/gsap.min.js"></script>
   <script defer src="vendor/motion.min.js"></script>
   <script defer src="js/portrait-data.js"></script>
-  <script defer src="js/portrait.js"></script>
-  <script defer src="js/main.js"></script>
+  <script defer src="js/portrait.js?v=20270102-3"></script>
+  <script defer src="js/main.js?v=20270102-3"></script>
+  <script defer src="js/assistant.js?v=20270102-3"></script>
 </head>
 
 <body>
@@ -77,6 +78,13 @@
       <symbol id="i-x" viewBox="0 0 24 24">
         <path fill="currentColor" stroke="none"
           d="M18.7 2h3.35l-7.46 8.5L23.36 22H16.5l-5.37-7-6.15 7H1.61l7.96-9.08L1.2 2h7.04l4.86 6.43ZM17.63 20h1.86L7.23 3.92H5.24Z" />
+      </symbol>
+      <symbol id="i-bot" viewBox="0 0 24 24">
+        <path d="M12 3v3M9 3h6" />
+        <rect x="4" y="6" width="16" height="13" rx="5" />
+        <path d="M4 10H2v5h2m16-5h2v5h-2m-11 1.5h6" />
+        <circle cx="9" cy="11" r=".9" fill="currentColor" />
+        <circle cx="15" cy="11" r=".9" fill="currentColor" />
       </symbol>
       <symbol id="i-mail" viewBox="0 0 24 24">
         <rect x="2.5" y="4.5" width="19" height="15" rx="3" />
@@ -149,23 +157,14 @@
       <div class="nav-actions">
         <button class="theme" type="button" role="switch" aria-checked="false" aria-label="Light mode"
           title="Switch to light mode">
-          <span class="switch-sky" aria-hidden="true">
-            <svg viewBox="0 0 80 40" fill="none">
-              <g class="stars" fill="currentColor">
-                <path d="m53 8 1.3 4.7 4.7 1.3-4.7 1.3L53 20l-1.3-4.7L47 14l4.7-1.3Z" />
-                <path d="m65 18 .8 3.2 3.2.8-3.2.8L65 26l-.8-3.2L61 22l3.2-.8Z" />
-                <circle cx="46" cy="24" r="1.3" />
-                <circle cx="64" cy="9" r="1" />
-              </g>
-              <g class="clouds" fill="#fffef5">
-                <path d="M7 23a5 5 0 0 1 6-5 8 8 0 0 1 15 2 5 5 0 0 1 7 4H7Z" />
-                <path d="M26 12a4 4 0 0 1 7-2 4 4 0 0 1 4 3H26Z" />
-              </g>
-              <path class="range-back" d="M0 34 14 26l11 5 16-9 15 9 10-4 14 6v7H0Z" />
-              <path class="range-front" d="M0 30 17 34l12-4 14 5 15-3 22 4v4H0Z" />
-            </svg>
-          </span>
-          <span class="theme-thumb" aria-hidden="true"><i></i></span>
+          <span class="theme-symbol moon-symbol" aria-hidden="true"><svg viewBox="0 0 24 24">
+              <path d="M20 15.4A8.7 8.7 0 0 1 8.6 4 8.7 8.7 0 1 0 20 15.4Z" />
+            </svg></span>
+          <span class="theme-symbol sun-symbol" aria-hidden="true"><svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19" />
+            </svg></span>
+          <span class="theme-thumb" aria-hidden="true"></span>
         </button>
         <a class="btn talk" href="#contact">Let's talk
           <svg class="icon speech" viewBox="0 0 24 24" aria-hidden="true">
@@ -188,9 +187,12 @@
           <h1 id="name" aria-label="Aditya Gaur"><span><b>Aditya</b></span> <span><b>Gaur<i>.</i></b></span></h1>
           <p class="summary">I build web apps with React, Node.js, and MongoDB, from ride booking to food discovery.</p>
           <div class="actions">
-            <a class="btn primary explore" href="#projects">View projects<svg aria-hidden="true" class="icon">
-                <use href="#i-down" />
-              </svg></a>
+            <a class="btn primary explore" href="#projects">View projects<span class="explore-icon"
+                aria-hidden="true"><svg class="icon">
+                  <use href="#i-down" />
+                </svg><svg class="icon">
+                  <use href="#i-down" />
+                </svg></span></a>
             <a class="btn resume-link" href="#resume"><span class="pages"><svg aria-hidden="true" class="icon">
                   <use href="#i-file" />
                 </svg></span>Resume</a>
@@ -247,6 +249,14 @@
                 <path class="trip-path" d="M470 263 L509 192 Q517 178 531 184.6 L556 196.4 Q570 203 576.6 189 L607 125"
                   fill="none" stroke="#0da681" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 1"
                   pathLength="1" />
+                <g class="trip-pickup" fill="none" stroke="#128e7b" stroke-width="2.8" opacity="0">
+                  <circle cx="470" cy="263" r="17" />
+                  <circle cx="470" cy="263" r="27" opacity=".55" />
+                </g>
+                <g class="trip-arrival" fill="none" stroke="#107760" stroke-width="3" opacity="0">
+                  <circle cx="607" cy="125" r="14" />
+                  <circle cx="607" cy="125" r="24" opacity=".55" />
+                </g>
                 <g class="cab" transform="translate(470 263) rotate(-61.2)">
                   <rect x="-27" y="-14" width="56" height="34" rx="10" fill="#102a2c" opacity=".23" />
                   <path d="M-18-16h7m22 0h7m-36 32h7m22 0h7" stroke="#132123" stroke-width="5" stroke-linecap="round" />
@@ -303,8 +313,276 @@
         </article>
         <article id="card-biteloop">
           <div class="cover biteloop" aria-hidden="true">
-            <span>BiteLoop</span><img src="assets/images/burger.svg" decoding="async" fetchpriority="low" width="440"
-              height="360" alt="">
+            <span>BiteLoop</span>
+            <svg class="burger-art" viewBox="0 0 800 485" focusable="false" aria-hidden="true">
+              <defs>
+                <linearGradient id="bun-top" x2=".17" y2="1" gradientUnits="objectBoundingBox">
+                  <stop stop-color="#ffe1a0" />
+                  <stop offset=".24" stop-color="#fbc272" />
+                  <stop offset=".62" stop-color="#e78a35" />
+                  <stop offset=".93" stop-color="#b64e20" />
+                  <stop offset="1" stop-color="#8b351b" />
+                </linearGradient>
+                <linearGradient id="bun-base" x2="0" y2="1" gradientUnits="objectBoundingBox">
+                  <stop stop-color="#f8be6e" />
+                  <stop offset=".34" stop-color="#e6903b" />
+                  <stop offset=".82" stop-color="#bd592a" />
+                  <stop offset="1" stop-color="#712c19" />
+                </linearGradient>
+                <linearGradient id="patty-grill" x2="0" y2="1" gradientUnits="objectBoundingBox">
+                  <stop stop-color="#8a422e" />
+                  <stop offset=".42" stop-color="#623023" />
+                  <stop offset="1" stop-color="#391a17" />
+                </linearGradient>
+                <linearGradient id="cheese-melt" x2="0" y2="1" gradientUnits="objectBoundingBox">
+                  <stop stop-color="#ffe67a" />
+                  <stop offset=".45" stop-color="#ffd344" />
+                  <stop offset="1" stop-color="#e69b18" />
+                </linearGradient>
+                <linearGradient id="greens-fresh" x2="0" y2="1" gradientUnits="objectBoundingBox">
+                  <stop stop-color="#d4e98a" />
+                  <stop offset=".38" stop-color="#8fbc4d" />
+                  <stop offset=".9" stop-color="#3f742c" />
+                </linearGradient>
+                <linearGradient id="tomato-fresh" x2="0" y2="1" gradientUnits="objectBoundingBox">
+                  <stop stop-color="#fd9274" />
+                  <stop offset=".25" stop-color="#ee6044" />
+                  <stop offset=".82" stop-color="#b52f26" />
+                  <stop offset="1" stop-color="#80251c" />
+                </linearGradient>
+                <radialGradient id="bun-gloss" cx=".34" cy=".22" r=".83">
+                  <stop stop-color="#fff4cf" stop-opacity=".55" />
+                  <stop offset="1" stop-color="#fff4cf" stop-opacity="0" />
+                </radialGradient>
+                <radialGradient id="burger-ground">
+                  <stop stop-color="#4f1c15" stop-opacity=".74" />
+                  <stop offset="1" stop-color="#4f1c15" stop-opacity="0" />
+                </radialGradient>
+                <clipPath id="bun-texture">
+                  <path d="M43 134C46 71 107 18 217 18C328 18 389 72 395 134Q399 148 364 153H78Q43 151 43 134Z" />
+                </clipPath>
+              </defs>
+              <ellipse class="burger-shadow" cx="402" cy="444" rx="196" ry="26" fill="url(#burger-ground)"
+                opacity=".78" />
+              <g class="burger-hover">
+                <g transform="translate(205 138) scale(.88)" stroke-linejoin="round" stroke-linecap="round">
+                  <g data-ingredient="base">
+                    <path d="M61 244Q40 273 67 300Q90 324 208 329Q333 329 365 306Q392 286 375 244Z"
+                      fill="url(#bun-base)" stroke="#773019" stroke-width="3" />
+                    <ellipse cx="216" cy="251" rx="161" ry="22" fill="#eeb164" stroke="#a6572b" stroke-width="2" />
+                    <path d="M76 279Q134 319 293 308Q345 304 365 285" fill="none" stroke="#ffd99b" stroke-opacity=".65"
+                      stroke-width="6" />
+                    <path d="M89 299Q205 332 331 304" fill="none" stroke="#7b351c" stroke-opacity=".45"
+                      stroke-width="3" />
+                  </g>
+                  <g data-ingredient="patty">
+                    <path
+                      d="M64 190Q86 180 114 185L332 180Q373 178 389 199Q406 217 390 241Q377 257 346 258L84 256Q48 252 42 232Q31 205 64 190Z"
+                      fill="url(#patty-grill)" stroke="#3e1c17" stroke-width="4" />
+                    <path d="M54 209Q77 197 110 204L155 199 211 209 257 200 306 205 364 196" stroke="#b16a40"
+                      stroke-opacity=".68" stroke-width="5" fill="none" />
+                    <g fill="#ba7957" opacity=".52">
+                      <circle cx="80" cy="225" r="3" />
+                      <circle cx="100" cy="239" r="4" />
+                      <circle cx="146" cy="220" r="3" />
+                      <circle cx="200" cy="244" r="3" />
+                      <circle cx="272" cy="221" r="4" />
+                      <circle cx="320" cy="241" r="3" />
+                      <circle cx="355" cy="217" r="4" />
+                    </g>
+                    <path d="M70 233l23-17m26 17 23-15m154 18 24-16m20 16 23-17" stroke="#391d16" stroke-width="5"
+                      opacity=".72" />
+                  </g>
+                  <g data-ingredient="cheese">
+                    <path
+                      d="M39 192Q126 172 219 180L396 192 351 213Q332 212 311 238Q303 247 290 236L242 218 204 262Q196 273 186 260L136 225 89 219Z"
+                      fill="url(#cheese-melt)" stroke="#9a5617" stroke-width="2.7" />
+                    <path d="M45 193Q136 186 218 188T388 193" stroke="#fff0a1" stroke-width="4" fill="none"
+                      opacity=".85" />
+                  </g>
+                  <g data-ingredient="greens">
+                    <path
+                      d="M55 151Q28 148 30 172Q22 187 47 191L71 181Q87 208 112 191Q132 210 149 194Q178 217 200 194Q220 214 239 194Q270 214 287 189Q308 207 324 189Q344 209 367 189Q409 201 409 174Q410 152 379 150Z"
+                      fill="url(#greens-fresh)" stroke="#42662b" stroke-width="3" />
+                    <g fill="none" stroke="#d9ed9b" stroke-width="3" opacity=".78">
+                      <path
+                        d="M46 166q65-11 112 21M91 161q15 18 27 24M190 165q23 21 40 22M246 162q50 7 75 26M332 160q36 8 56 15" />
+                    </g>
+                    <path d="M44 180q35-13 70 9t71 0 70 1 71-3 61-11" fill="none" stroke="#4c8a38" stroke-width="3" />
+                  </g>
+                  <g data-ingredient="tomato">
+                    <path d="M64 118Q215 102 373 119Q395 124 391 146Q387 170 361 173H80Q52 171 51 146Q49 128 64 118Z"
+                      fill="url(#tomato-fresh)" stroke="#8f2e20" stroke-width="3" />
+                    <ellipse cx="220" cy="129" rx="166" ry="18" fill="#f3855d" stroke="#bd4530" stroke-width="2" />
+                    <path d="M70 145Q210 165 370 143" fill="none" stroke="#ffb080" stroke-width="4" opacity=".7" />
+                    <g fill="#ffc695" opacity=".8">
+                      <ellipse cx="95" cy="137" rx="6" ry="2" />
+                      <ellipse cx="154" cy="144" rx="6" ry="2" />
+                      <ellipse cx="274" cy="143" rx="6" ry="2" />
+                      <ellipse cx="329" cy="137" rx="6" ry="2" />
+                    </g>
+                  </g>
+                  <g data-ingredient="bun">
+                    <path d="M43 134C46 71 107 18 217 18C328 18 389 72 395 134Q399 148 364 153H78Q43 151 43 134Z"
+                      fill="url(#bun-top)" stroke="#9a411e" stroke-width="3" />
+                    <path d="M43 134C46 71 107 18 217 18C328 18 389 72 395 134Q399 148 364 153H78Q43 151 43 134Z"
+                      fill="url(#bun-gloss)" />
+                    <g class="bun-grain" clip-path="url(#bun-texture)" fill="#a95a25" opacity=".25">
+                      <circle cx="296" cy="126" r="1.3" />
+                      <circle cx="346" cy="99" r="1" />
+                      <circle cx="288" cy="135" r="1" />
+                      <circle cx="389" cy="40" r="1" />
+                      <circle cx="163" cy="87" r="1" />
+                      <circle cx="63" cy="69" r="1.3" />
+                      <circle cx="170" cy="113" r="1" />
+                      <circle cx="289" cy="53" r="1" />
+                      <circle cx="149" cy="49" r="1.3" />
+                      <circle cx="358" cy="106" r="1.3" />
+                      <circle cx="135" cy="115" r="1" />
+                      <circle cx="316" cy="64" r="1" />
+                      <circle cx="362" cy="71" r="1" />
+                      <circle cx="60" cy="28" r="0.7" />
+                      <circle cx="164" cy="59" r="1" />
+                      <circle cx="381" cy="120" r="0.7" />
+                      <circle cx="347" cy="143" r="0.7" />
+                      <circle cx="82" cy="140" r="0.7" />
+                      <circle cx="180" cy="104" r="1.3" />
+                      <circle cx="294" cy="141" r="0.7" />
+                      <circle cx="182" cy="103" r="1" />
+                      <circle cx="316" cy="135" r="0.7" />
+                      <circle cx="198" cy="90" r="1" />
+                      <circle cx="122" cy="87" r="1.3" />
+                      <circle cx="369" cy="140" r="0.7" />
+                      <circle cx="160" cy="99" r="1" />
+                      <circle cx="170" cy="93" r="1.3" />
+                      <circle cx="351" cy="41" r="1" />
+                      <circle cx="250" cy="49" r="1.3" />
+                      <circle cx="134" cy="115" r="0.7" />
+                      <circle cx="211" cy="115" r="1.3" />
+                      <circle cx="368" cy="31" r="1.3" />
+                      <circle cx="98" cy="89" r="1" />
+                      <circle cx="102" cy="119" r="1" />
+                      <circle cx="101" cy="82" r="1.3" />
+                      <circle cx="308" cy="40" r="1" />
+                      <circle cx="84" cy="20" r="1.3" />
+                      <circle cx="50" cy="105" r="1" />
+                      <circle cx="240" cy="55" r="1" />
+                      <circle cx="290" cy="62" r="1.3" />
+                      <circle cx="154" cy="105" r="1" />
+                      <circle cx="92" cy="31" r="1.3" />
+                      <circle cx="118" cy="118" r="1.3" />
+                      <circle cx="261" cy="75" r="0.7" />
+                      <circle cx="120" cy="61" r="1" />
+                      <circle cx="355" cy="90" r="0.7" />
+                      <circle cx="260" cy="61" r="1" />
+                      <circle cx="238" cy="39" r="0.7" />
+                      <circle cx="271" cy="144" r="1.3" />
+                      <circle cx="230" cy="119" r="1" />
+                      <circle cx="70" cy="144" r="1.3" />
+                      <circle cx="190" cy="59" r="0.7" />
+                      <circle cx="339" cy="127" r="1" />
+                      <circle cx="300" cy="128" r="1" />
+                      <circle cx="214" cy="127" r="0.7" />
+                      <circle cx="387" cy="58" r="0.7" />
+                      <circle cx="209" cy="134" r="1" />
+                      <circle cx="283" cy="97" r="1" />
+                      <circle cx="284" cy="76" r="0.7" />
+                      <circle cx="253" cy="126" r="0.7" />
+                      <circle cx="324" cy="94" r="1" />
+                      <circle cx="127" cy="88" r="1" />
+                      <circle cx="198" cy="118" r="1" />
+                      <circle cx="175" cy="46" r="1.3" />
+                      <circle cx="134" cy="82" r="0.7" />
+                      <circle cx="210" cy="65" r="0.7" />
+                      <circle cx="341" cy="76" r="0.7" />
+                      <circle cx="261" cy="59" r="1.3" />
+                      <circle cx="76" cy="102" r="1.3" />
+                      <circle cx="190" cy="20" r="0.7" />
+                      <circle cx="173" cy="27" r="1.3" />
+                      <circle cx="176" cy="139" r="1.3" />
+                      <circle cx="217" cy="138" r="1.3" />
+                      <circle cx="127" cy="101" r="0.7" />
+                      <circle cx="242" cy="111" r="1.3" />
+                      <circle cx="259" cy="99" r="1" />
+                      <circle cx="263" cy="30" r="1" />
+                      <circle cx="146" cy="95" r="1" />
+                      <circle cx="385" cy="36" r="1.3" />
+                      <circle cx="333" cy="110" r="0.7" />
+                      <circle cx="206" cy="26" r="0.7" />
+                      <circle cx="257" cy="104" r="0.7" />
+                      <circle cx="354" cy="28" r="0.7" />
+                      <circle cx="103" cy="107" r="1" />
+                      <circle cx="76" cy="74" r="0.7" />
+                      <circle cx="308" cy="139" r="1" />
+                      <circle cx="98" cy="110" r="1" />
+                      <circle cx="288" cy="47" r="1" />
+                      <circle cx="106" cy="28" r="0.7" />
+                      <circle cx="148" cy="60" r="1.3" />
+                      <circle cx="86" cy="68" r="0.7" />
+                      <circle cx="71" cy="29" r="1.3" />
+                      <circle cx="143" cy="101" r="0.7" />
+                      <circle cx="268" cy="43" r="0.7" />
+                      <circle cx="88" cy="45" r="1.3" />
+                      <circle cx="201" cy="132" r="1" />
+                      <circle cx="143" cy="21" r="1.3" />
+                      <circle cx="365" cy="92" r="1.3" />
+                      <circle cx="252" cy="45" r="1" />
+                      <circle cx="331" cy="35" r="0.7" />
+                      <circle cx="206" cy="95" r="1" />
+                      <circle cx="335" cy="110" r="1.3" />
+                      <circle cx="237" cy="70" r="0.7" />
+                      <circle cx="309" cy="28" r="1" />
+                      <circle cx="86" cy="104" r="0.7" />
+                      <circle cx="336" cy="113" r="1.3" />
+                      <circle cx="360" cy="103" r="0.7" />
+                      <circle cx="151" cy="120" r="0.7" />
+                      <circle cx="385" cy="66" r="1" />
+                      <circle cx="224" cy="80" r="0.7" />
+                      <circle cx="358" cy="118" r="1.3" />
+                      <circle cx="71" cy="73" r="0.7" />
+                      <circle cx="342" cy="30" r="1.3" />
+                      <circle cx="388" cy="92" r="1" />
+                      <circle cx="361" cy="98" r="1.3" />
+                      <circle cx="148" cy="58" r="0.7" />
+                      <circle cx="211" cy="37" r="1" />
+                      <circle cx="358" cy="51" r="1" />
+                      <circle cx="373" cy="138" r="1" />
+                      <circle cx="328" cy="83" r="1" />
+                      <circle cx="230" cy="50" r="0.7" />
+                      <circle cx="122" cy="105" r="1.3" />
+                      <circle cx="261" cy="107" r="0.7" />
+                      <circle cx="73" cy="76" r="1.3" />
+                      <circle cx="329" cy="35" r="1" />
+                      <circle cx="56" cy="58" r="1.3" />
+                      <circle cx="150" cy="71" r="1" />
+                      <circle cx="282" cy="63" r="1.3" />
+                      <circle cx="79" cy="24" r="1" />
+                      <circle cx="71" cy="138" r="0.7" />
+                    </g>
+                    <path d="M52 137Q210 159 386 136" fill="none" stroke="#ffcf88" stroke-width="5" opacity=".65" />
+                    <g fill="#fff1c7" stroke="#a6612d" stroke-width="1.2">
+                      <ellipse cx="100" cy="90" rx="8" ry="2.6" transform="rotate(-38 100 90)" />
+                      <ellipse cx="132" cy="61" rx="8" ry="2.6" transform="rotate(13 132 61)" />
+                      <ellipse cx="166" cy="85" rx="8" ry="2.6" transform="rotate(-28 166 85)" />
+                      <ellipse cx="195" cy="45" rx="7" ry="2.6" transform="rotate(24 195 45)" />
+                      <ellipse cx="229" cy="69" rx="8" ry="2.6" transform="rotate(45 229 69)" />
+                      <ellipse cx="263" cy="48" rx="7" ry="2.6" transform="rotate(-12 263 48)" />
+                      <ellipse cx="284" cy="96" rx="8" ry="2.6" transform="rotate(18 284 96)" />
+                      <ellipse cx="331" cy="83" rx="7" ry="2.6" transform="rotate(35 331 83)" />
+                      <ellipse cx="197" cy="111" rx="7" ry="2.6" transform="rotate(-8 197 111)" />
+                      <ellipse cx="116" cy="117" rx="6" ry="2.6" transform="rotate(18 116 117)" />
+                      <ellipse cx="248" cy="119" rx="7" ry="2.6" transform="rotate(-23 248 119)" />
+                      <ellipse cx="350" cy="117" rx="7" ry="2.6" transform="rotate(-25 350 117)" />
+                      <ellipse cx="158" cy="40" rx="6" ry="2.6" transform="rotate(-15 158 40)" />
+                      <ellipse cx="312" cy="57" rx="6" ry="2.6" transform="rotate(32 312 57)" />
+                    </g>
+                  </g>
+                  <g class="burger-rays" opacity="0" stroke="#fff4d9" stroke-width="5" fill="none">
+                    <path d="M16 110 34 120M38 64l18 19M388 59l13-22M409 105l22-12" />
+                  </g>
+                </g>
+              </g>
+            </svg>
           </div>
           <div class="project-content">
             <h3>BiteLoop</h3>
@@ -343,8 +621,131 @@
         </article>
         <article id="card-javascript">
           <div class="cover javascript" aria-hidden="true">
-            <img src="assets/images/mini-projects.svg" decoding="async" fetchpriority="low" width="792" height="480"
-              alt="">
+            <svg class="js-art" viewBox="0 0 792 480" focusable="false" aria-hidden="true">
+              <defs>
+                <linearGradient id="js-bg" x2="1" y2="1">
+                  <stop stop-color="#ffe686" />
+                  <stop offset="1" stop-color="#e8b83d" />
+                </linearGradient>
+                <linearGradient id="js-desk" x2="0" y2="1">
+                  <stop stop-color="#26322c" />
+                  <stop offset="1" stop-color="#111713" />
+                </linearGradient>
+                <pattern id="js-paper" width="30" height="30" patternUnits="userSpaceOnUse">
+                  <circle cx="1" cy="1" r="1" fill="#523c1b" opacity=".15" />
+                </pattern>
+                <g id="js-window">
+                  <rect x="4" y="7" width="205" height="147" rx="13" fill="#694813" opacity=".2" />
+                  <rect width="205" height="147" rx="13" fill="#fff8e5" stroke="#382f19" stroke-width="2" />
+                  <path d="M0 32h205" stroke="#d4cbb1" stroke-width="1.5" />
+                  <circle cx="15" cy="16" r="3" fill="#e5704e" />
+                  <circle cx="26" cy="16" r="3" fill="#edb72a" />
+                  <circle cx="37" cy="16" r="3" fill="#479980" />
+                </g>
+              </defs>
+              <rect width="792" height="480" fill="url(#js-bg)" />
+              <rect width="792" height="480" fill="url(#js-paper)" />
+              <g fill="none" stroke="#735b25" opacity=".19">
+                <circle cx="399" cy="244" r="182" />
+                <circle cx="399" cy="244" r="215" />
+              </g>
+              <g class="js-connections" fill="none" stroke="#735b25" stroke-width="3" stroke-dasharray="5 9"
+                stroke-linecap="round" opacity=".65">
+                <path pathLength="1" d="M170 172Q253 155 311 202" />
+                <path pathLength="1" d="M485 184Q563 129 617 151" />
+                <path pathLength="1" d="M170 344Q246 307 314 294" />
+                <path pathLength="1" d="M488 310Q540 322 655 339" />
+              </g>
+              <g class="js-central">
+                <g transform="translate(242 69)">
+                  <rect x="7" y="11" width="309" height="340" rx="23" fill="#825d1d" opacity=".27" />
+                  <rect width="309" height="340" rx="23" fill="url(#js-desk)" stroke="#151e16" stroke-width="3" />
+                  <path d="M1 49h307" stroke="#ffffff" opacity=".15" stroke-width="2" />
+                  <g fill="#9bb7a3">
+                    <circle cx="24" cy="24" r="4" />
+                    <circle cx="38" cy="24" r="4" />
+                    <circle cx="52" cy="24" r="4" />
+                  </g>
+                  <text x="154" y="28" fill="#c8d9c6" font-size="14" text-anchor="middle"
+                    font-family="monospace">projects.js</text>
+                  <rect x="24" y="72" width="82" height="82" rx="15" fill="#f7d34a" />
+                  <text x="96" y="140" fill="#202319" text-anchor="end" font-family="Arial,sans-serif" font-weight="900"
+                    font-size="44">JS</text>
+                  <text x="128" y="95" fill="#eaf3df" font-family="monospace" font-weight="bold"
+                    font-size="14">const</text>
+                  <text x="128" y="119" fill="#f4d975" font-family="monospace" font-size="14">projects = 30;</text>
+                  <text x="128" y="144" fill="#88dca5" font-family="monospace" font-size="14">build().learn()</text>
+                  <g class="js-code-lines" stroke-linecap="round" stroke-width="7" fill="none">
+                    <path pathLength="1" d="M24 188h78" stroke="#86cda4" />
+                    <path pathLength="1" d="M116 188h112" stroke="#6c8070" />
+                    <path pathLength="1" d="M39 209h98" stroke="#efcc74" />
+                    <path pathLength="1" d="M39 230h169" stroke="#6c8070" />
+                    <path pathLength="1" d="M24 251h69" stroke="#86cda4" />
+                    <path pathLength="1" d="M107 251h98" stroke="#6c8070" />
+                  </g>
+                  <rect x="24" y="285" width="261" height="31" rx="7" fill="#33493b" />
+                  <text x="39" y="305" font-family="monospace" font-size="13" fill="#c7f2b2">30 browser
+                    experiments</text>
+                  <circle cx="269" cy="300.5" r="4" fill="#c9f66e" />
+                </g>
+              </g>
+              <g class="js-weather">
+                <g transform="translate(39 69) rotate(-6 102 74)">
+                  <use href="#js-window" />
+                  <text x="180" y="21" fill="#544820" text-anchor="end" font-family="monospace"
+                    font-size="12">Weather</text>
+                  <circle class="js-sun" cx="53" cy="84" r="24" fill="#edb72a" />
+                  <path class="js-cloud" d="M37 119c-13 0-18-18-6-24 7-3 12-1 16-1 6-17 31-17 37 1 20-1 24 24 5 24Z"
+                    fill="#c4dfcc" stroke="#66856b" stroke-width="1.5" />
+                  <text x="123" y="94" fill="#263c2e" font-family="Arial" font-weight="bold" font-size="34">24°</text>
+                  <path d="M123 112h48" stroke="#b9b39f" stroke-width="5" stroke-linecap="round" />
+                </g>
+              </g>
+              <g class="js-chart">
+                <g transform="translate(539 62) rotate(6 102 74)">
+                  <use href="#js-window" />
+                  <text x="184" y="21" text-anchor="end" fill="#544820" font-family="monospace"
+                    font-size="12">Expenses</text>
+                  <path d="M26 117h153M26 92h153M26 66h153" stroke="#d7d3c2" stroke-width="1.4" />
+                  <g>
+                    <rect class="js-bar" x="40" y="88" width="27" height="29" rx="4" fill="#df965f" />
+                    <rect class="js-bar" x="88" y="66" width="27" height="51" rx="4" fill="#93ad79" />
+                    <rect class="js-bar" x="136" y="48" width="27" height="69" rx="4" fill="#43684d" />
+                  </g>
+                </g>
+              </g>
+              <g class="js-dice">
+                <g transform="translate(83 277) rotate(7 62 62)">
+                  <rect x="4" y="6" width="126" height="126" rx="26" fill="#7b5120" opacity=".25" />
+                  <rect width="126" height="126" rx="26" fill="#b95d3f" stroke="#773823" stroke-width="2" />
+                  <g fill="#fff2d5">
+                    <circle cx="32" cy="32" r="9" />
+                    <circle cx="94" cy="32" r="9" />
+                    <circle cx="32" cy="94" r="9" />
+                    <circle cx="94" cy="94" r="9" />
+                    <circle cx="63" cy="63" r="9" />
+                  </g>
+                </g>
+              </g>
+              <g class="js-pointer">
+                <g transform="translate(564 284) rotate(-9 70 63)">
+                  <rect x="4" y="5" rx="15" width="146" height="103" fill="#8c6226" opacity=".22" />
+                  <rect rx="15" width="146" height="103" fill="#fff8e5" stroke="#382f19" stroke-width="2" />
+                  <text x="16" y="27" fill="#43684d" font-size="13" font-family="monospace">Typing test</text>
+                  <g fill="#a7b8a1">
+                    <rect x="16" y="42" width="25" height="9" rx="3" />
+                    <rect x="47" y="42" width="42" height="9" rx="3" />
+                    <rect x="95" y="42" width="34" height="9" rx="3" />
+                    <rect x="16" y="61" width="44" height="9" rx="3" />
+                  </g>
+                  <path class="typing-cursor" d="M65 59v16" stroke="#b95d3f" stroke-width="3" />
+                  <rect x="16" y="85" width="114" height="4" rx="2" fill="#d9d8c8" />
+                  <rect x="16" y="85" width="73" height="4" rx="2" fill="#79a681" />
+                </g>
+              </g>
+              <circle class="js-click" cx="632" cy="339" r="24" fill="none" stroke="#6b7d41" stroke-width="3"
+                opacity="0" />
+            </svg>
           </div>
           <div class="project-content">
             <h3>30 JavaScript Mini Projects</h3>
@@ -390,7 +791,7 @@
     <section class="block wrap split about" id="about" aria-labelledby="about-heading">
       <div>
         <h2 id="about-heading">About me<span>.</span></h2>
-        <figure class="hills">
+        <figure class="hills scenic">
           <svg class="landscape" width="560" height="192" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 560 192" fill="none">
             <title>Foothills of Kotdwar</title>
@@ -400,11 +801,17 @@
                 <stop offset=".50" stop-color="#263633" />
                 <stop offset="1" stop-color="#619077" />
               </linearGradient>
+              <linearGradient id="day-sky" x2="0%" y2="100%">
+                <stop stop-color="#dcefe9" />
+                <stop offset=".56" stop-color="#ffebc9" />
+                <stop offset="1" stop-color="#acc9b3" />
+              </linearGradient>
               <radialGradient id="aureole">
                 <stop stop-color="#faffc5" stop-opacity=".26" />
                 <stop offset="1" stop-color="#faffc5" stop-opacity="0" />
               </radialGradient>
             </defs>
+            <rect class="day-sky" width="560" height="192" fill="url(#day-sky)" opacity="0" />
             <g class="night-sky">
               <path d="M0 0H560V192H0Z" fill="url(#dusk)" />
               <g class="starlight" fill="#f8ffd1">
@@ -443,34 +850,57 @@
               </g>
               <circle cx="384" cy="64" r="93" fill="url(#aureole)" />
             </g>
+            <g class="hill-mists" fill="none" stroke="#effbdc" stroke-width="8" stroke-linecap="round" opacity=".18">
+              <path d="M-42 83Q36 75 111 82T261 81" />
+              <path d="M277 100Q373 91 447 98T600 97" />
+            </g>
+            <g class="sky-comet" fill="none" stroke="#faffc5" stroke-width="1.8" stroke-linecap="round" opacity="0">
+              <path d="m58 28 34 14" />
+              <circle cx="92" cy="42" r="2.5" fill="#faffc5" />
+            </g>
             <circle class="moon" cx="384" cy="64" r="43" fill="#dae989" />
+            <g class="moon-craters" fill="#d1dcb1" opacity=".21">
+              <circle cx="377" cy="55" r="5" />
+              <circle cx="395" cy="69" r="7" />
+              <circle cx="389" cy="48" r="3" />
+            </g>
+            <path class="day-cloud" d="M57 38q40-10 84 2m82 10q29-5 61 0" fill="none" stroke="#fff9e5" stroke-width="5"
+              stroke-linecap="round" opacity="0" />
             <g class="birds" stroke="#afbc91" stroke-opacity=".5" stroke-linecap="round">
               <path d="m88 51q6-3 13 4 5-10 12-9m-57 24q4-2 8 3 2-6 7-7m70-34q5-2 9 3 3-7 9-7" />
             </g>
-            <path
-              d="M0,127 4,125 8,120 12,113 16,111 20,112 24,110 28,106 32,103 36,102 40,98 44,92 48,89 52,93 56,96 60,95 64,94 68,95 72,97 76,96 80,95 84,95 88,96 92,93 96,87 100,84 104,84 108,83 112,80 116,78 120,79 124,77 128,71 132,68 136,71 140,75 144,75 148,71 152,70 156,68 160,64 164,59 168,58 172,60 176,59 180,54 184,50 188,49 192,47 196,43 200,41 204,42 208,42 212,37 216,32 220,32 224,37 228,40 232,42 236,46 240,51 244,53 248,52 252,53 256,58 260,59 264,56 268,53 272,53 276,52 280,51 284,52 288,57 292,64 296,67 300,66 304,68 308,73 312,75 316,76 320,79 324,84 328,87 332,85 336,84 340,87 344,91 348,92 352,93 356,97 360,100 364,99 368,95 372,94 376,96 380,96 384,93 388,91 392,90 396,88 400,84 404,82 408,84 412,86 416,82 420,78 424,77 428,77 432,74 436,71 440,71 444,72 448,68 452,62 456,58 460,58 464,57 468,53 472,51 476,50 480,50 484,49 488,49 492,53 496,59 500,61 504,59 508,56 512,55 516,51 520,46 524,44 528,46 532,45 536,39 540,34 544,33 548,32 552,28 556,25 560,25V192H0Z"
-              fill="#798a60" />
-            <polyline pathLength="1"
-              points="0,127 4,125 8,120 12,113 16,111 20,112 24,110 28,106 32,103 36,102 40,98 44,92 48,89 52,93 56,96 60,95 64,94 68,95 72,97 76,96 80,95 84,95 88,96 92,93 96,87 100,84 104,84 108,83 112,80 116,78 120,79 124,77 128,71 132,68 136,71 140,75 144,75 148,71 152,70 156,68 160,64 164,59 168,58 172,60 176,59 180,54 184,50 188,49 192,47 196,43 200,41 204,42 208,42 212,37 216,32 220,32 224,37 228,40 232,42 236,46 240,51 244,53 248,52 252,53 256,58 260,59 264,56 268,53 272,53 276,52 280,51 284,52 288,57 292,64 296,67 300,66 304,68 308,73 312,75 316,76 320,79 324,84 328,87 332,85 336,84 340,87 344,91 348,92 352,93 356,97 360,100 364,99 368,95 372,94 376,96 380,96 384,93 388,91 392,90 396,88 400,84 404,82 408,84 412,86 416,82 420,78 424,77 428,77 432,74 436,71 440,71 444,72 448,68 452,62 456,58 460,58 464,57 468,53 472,51 476,50 480,50 484,49 488,49 492,53 496,59 500,61 504,59 508,56 512,55 516,51 520,46 524,44 528,46 532,45 536,39 540,34 544,33 548,32 552,28 556,25 560,25"
-              stroke="#c6d694" stroke-width="1.25" />
-            <path
-              d="M0,75 4,75 8,73 12,75 16,80 20,84 24,84 28,85 32,88 36,90 40,89 44,90 48,95 52,100 56,101 60,99 64,100 68,101 72,100 76,98 80,99 84,102 88,101 92,96 96,95 100,100 104,104 108,106 112,107 116,111 120,114 124,113 128,112 132,116 136,122 140,122 144,118 148,115 152,114 156,111 160,106 164,104 168,106 172,106 176,101 180,96 184,95 188,94 192,91 196,88 200,88 204,91 208,91 212,88 216,88 220,92 224,95 228,95 232,96 236,99 240,99 244,97 248,96 252,100 256,105 260,105 264,104 268,104 272,106 276,105 280,104 284,106 288,111 292,112 296,109 300,108 304,110 308,112 312,112 316,112 320,113 324,114 328,110 332,105 336,104 340,107 344,106 348,103 352,103 356,105 360,106 364,104 368,105 372,111 376,115 380,115 384,115 388,117 392,120 396,119 400,120 404,125 408,130 412,130 416,128 420,129 424,133 428,135 432,132 436,130 440,131 444,129 448,123 452,118 456,118 460,119 464,117 468,114 472,114 476,114 480,110 484,106 488,106 492,109 496,109 500,105 504,103 508,103 512,102 516,98 520,96 524,98 528,99 532,94 536,89 540,87 544,88 548,86 552,83 556,82 560,83V192H0Z"
-              fill="#4d613d" />
-            <polyline pathLength="1"
-              points="0,75 4,75 8,73 12,75 16,80 20,84 24,84 28,85 32,88 36,90 40,89 44,90 48,95 52,100 56,101 60,99 64,100 68,101 72,100 76,98 80,99 84,102 88,101 92,96 96,95 100,100 104,104 108,106 112,107 116,111 120,114 124,113 128,112 132,116 136,122 140,122 144,118 148,115 152,114 156,111 160,106 164,104 168,106 172,106 176,101 180,96 184,95 188,94 192,91 196,88 200,88 204,91 208,91 212,88 216,88 220,92 224,95 228,95 232,96 236,99 240,99 244,97 248,96 252,100 256,105 260,105 264,104 268,104 272,106 276,105 280,104 284,106 288,111 292,112 296,109 300,108 304,110 308,112 312,112 316,112 320,113 324,114 328,110 332,105 336,104 340,107 344,106 348,103 352,103 356,105 360,106 364,104 368,105 372,111 376,115 380,115 384,115 388,117 392,120 396,119 400,120 404,125 408,130 412,130 416,128 420,129 424,133 428,135 432,132 436,130 440,131 444,129 448,123 452,118 456,118 460,119 464,117 468,114 472,114 476,114 480,110 484,106 488,106 492,109 496,109 500,105 504,103 508,103 512,102 516,98 520,96 524,98 528,99 532,94 536,89 540,87 544,88 548,86 552,83 556,82 560,83"
-              stroke="#a2b771" stroke-width="1.25" />
-            <path
-              d="M0,129 4,124 8,121 12,123 16,124 20,121 24,116 28,115 32,114 36,111 40,107 44,111 48,116 52,117 56,114 60,114 64,117 68,119 72,120 76,121 80,125 84,127 88,125 92,123 96,126 100,131 104,132 108,132 112,134 116,136 120,136 124,134 128,135 132,138 136,138 140,134 144,131 148,130 152,129 156,126 160,124 164,125 168,127 172,124 176,120 180,121 184,124 188,126 192,126 196,128 200,132 204,133 208,130 212,130 216,134 220,138 224,139 228,138 232,141 236,142 240,140 244,138 248,141 252,145 256,146 260,144 264,143 268,145 272,145 276,144 280,145 284,149 288,151 292,149 296,146 300,147 304,148 308,147 312,145 316,145 320,146 324,143 328,138 332,137 336,139 340,140 344,137 348,135 352,135 356,133 360,128 364,125 368,126 372,127 376,123 380,118 384,115 388,114 392,112 396,109 400,109 404,112 408,112 412,107 416,104 420,105 424,106 428,105 432,104 436,105 440,105 444,102 448,98 452,98 456,101 460,101 464,99 468,97 472,98 476,96 480,91 484,89 488,90 492,90 496,85 500,79 504,77 508,76 512,72 516,70 520,72 524,74 528,72 532,67 536,66 540,68 544,68 548,67 552,66 556,68 560,67V192H0Z"
-              fill="#35452b" />
-            <polyline pathLength="1"
-              points="0,129 4,124 8,121 12,123 16,124 20,121 24,116 28,115 32,114 36,111 40,107 44,111 48,116 52,117 56,114 60,114 64,117 68,119 72,120 76,121 80,125 84,127 88,125 92,123 96,126 100,131 104,132 108,132 112,134 116,136 120,136 124,134 128,135 132,138 136,138 140,134 144,131 148,130 152,129 156,126 160,124 164,125 168,127 172,124 176,120 180,121 184,124 188,126 192,126 196,128 200,132 204,133 208,130 212,130 216,134 220,138 224,139 228,138 232,141 236,142 240,140 244,138 248,141 252,145 256,146 260,144 264,143 268,145 272,145 276,144 280,145 284,149 288,151 292,149 296,146 300,147 304,148 308,147 312,145 316,145 320,146 324,143 328,138 332,137 336,139 340,140 344,137 348,135 352,135 356,133 360,128 364,125 368,126 372,127 376,123 380,118 384,115 388,114 392,112 396,109 400,109 404,112 408,112 412,107 416,104 420,105 424,106 428,105 432,104 436,105 440,105 444,102 448,98 452,98 456,101 460,101 464,99 468,97 472,98 476,96 480,91 484,89 488,90 492,90 496,85 500,79 504,77 508,76 512,72 516,70 520,72 524,74 528,72 532,67 536,66 540,68 544,68 548,67 552,66 556,68 560,67"
-              stroke="#829967" stroke-width="1.25" />
-            <path
-              d="M0,113 4,112 8,116 12,121 16,122 20,120 24,120 28,123 32,125 36,124 40,126 44,131 48,133 52,131 56,129 60,132 64,136 68,137 72,138 76,140 80,143 84,142 88,140 92,142 96,147 100,149 104,147 108,145 112,146 116,145 120,141 124,140 128,143 132,145 136,143 140,141 144,142 148,145 152,146 156,146 160,150 164,154 168,155 172,152 176,152 180,156 184,159 188,160 192,161 196,164 200,166 204,164 208,163 212,166 216,172 220,173 224,172 228,173 232,176 236,176 240,173 244,173 248,176 252,176 256,172 260,168 264,167 268,168 272,165 276,163 280,165 284,166 288,163 292,158 296,158 300,160 304,161 308,159 312,158 316,160 320,158 324,154 328,152 332,155 336,158 340,156 344,153 348,153 352,153 356,151 360,149 364,150 368,154 372,153 376,149 380,147 384,148 388,148 392,146 396,146 400,148 404,150 408,147 412,145 416,147 420,152 424,153 428,152 432,154 436,156 440,155 444,153 448,154 452,159 456,162 460,161 464,160 468,162 472,163 476,160 480,157 484,158 488,159 492,155 496,149 500,146 504,146 508,145 512,141 516,140 520,141 524,138 528,132 532,128 536,129 540,129 544,127 548,123 552,122 556,121 560,116V192H0Z"
-              fill="#1f281c" />
-            <polyline pathLength="1"
-              points="0,113 4,112 8,116 12,121 16,122 20,120 24,120 28,123 32,125 36,124 40,126 44,131 48,133 52,131 56,129 60,132 64,136 68,137 72,138 76,140 80,143 84,142 88,140 92,142 96,147 100,149 104,147 108,145 112,146 116,145 120,141 124,140 128,143 132,145 136,143 140,141 144,142 148,145 152,146 156,146 160,150 164,154 168,155 172,152 176,152 180,156 184,159 188,160 192,161 196,164 200,166 204,164 208,163 212,166 216,172 220,173 224,172 228,173 232,176 236,176 240,173 244,173 248,176 252,176 256,172 260,168 264,167 268,168 272,165 276,163 280,165 284,166 288,163 292,158 296,158 300,160 304,161 308,159 312,158 316,160 320,158 324,154 328,152 332,155 336,158 340,156 344,153 348,153 352,153 356,151 360,149 364,150 368,154 372,153 376,149 380,147 384,148 388,148 392,146 396,146 400,148 404,150 408,147 412,145 416,147 420,152 424,153 428,152 432,154 436,156 440,155 444,153 448,154 452,159 456,162 460,161 464,160 468,162 472,163 476,160 480,157 484,158 488,159 492,155 496,149 500,146 504,146 508,145 512,141 516,140 520,141 524,138 528,132 532,128 536,129 540,129 544,127 548,123 552,122 556,121 560,116"
-              stroke="#506941" stroke-width="1.25" />
+            <g class="hill-layer hill-layer-1">
+              <path
+                d="M0,127 4,125 8,120 12,113 16,111 20,112 24,110 28,106 32,103 36,102 40,98 44,92 48,89 52,93 56,96 60,95 64,94 68,95 72,97 76,96 80,95 84,95 88,96 92,93 96,87 100,84 104,84 108,83 112,80 116,78 120,79 124,77 128,71 132,68 136,71 140,75 144,75 148,71 152,70 156,68 160,64 164,59 168,58 172,60 176,59 180,54 184,50 188,49 192,47 196,43 200,41 204,42 208,42 212,37 216,32 220,32 224,37 228,40 232,42 236,46 240,51 244,53 248,52 252,53 256,58 260,59 264,56 268,53 272,53 276,52 280,51 284,52 288,57 292,64 296,67 300,66 304,68 308,73 312,75 316,76 320,79 324,84 328,87 332,85 336,84 340,87 344,91 348,92 352,93 356,97 360,100 364,99 368,95 372,94 376,96 380,96 384,93 388,91 392,90 396,88 400,84 404,82 408,84 412,86 416,82 420,78 424,77 428,77 432,74 436,71 440,71 444,72 448,68 452,62 456,58 460,58 464,57 468,53 472,51 476,50 480,50 484,49 488,49 492,53 496,59 500,61 504,59 508,56 512,55 516,51 520,46 524,44 528,46 532,45 536,39 540,34 544,33 548,32 552,28 556,25 560,25V192H0Z"
+                fill="#798a60" />
+              <polyline pathLength="1"
+                points="0,127 4,125 8,120 12,113 16,111 20,112 24,110 28,106 32,103 36,102 40,98 44,92 48,89 52,93 56,96 60,95 64,94 68,95 72,97 76,96 80,95 84,95 88,96 92,93 96,87 100,84 104,84 108,83 112,80 116,78 120,79 124,77 128,71 132,68 136,71 140,75 144,75 148,71 152,70 156,68 160,64 164,59 168,58 172,60 176,59 180,54 184,50 188,49 192,47 196,43 200,41 204,42 208,42 212,37 216,32 220,32 224,37 228,40 232,42 236,46 240,51 244,53 248,52 252,53 256,58 260,59 264,56 268,53 272,53 276,52 280,51 284,52 288,57 292,64 296,67 300,66 304,68 308,73 312,75 316,76 320,79 324,84 328,87 332,85 336,84 340,87 344,91 348,92 352,93 356,97 360,100 364,99 368,95 372,94 376,96 380,96 384,93 388,91 392,90 396,88 400,84 404,82 408,84 412,86 416,82 420,78 424,77 428,77 432,74 436,71 440,71 444,72 448,68 452,62 456,58 460,58 464,57 468,53 472,51 476,50 480,50 484,49 488,49 492,53 496,59 500,61 504,59 508,56 512,55 516,51 520,46 524,44 528,46 532,45 536,39 540,34 544,33 548,32 552,28 556,25 560,25"
+                stroke="#c6d694" stroke-width="1.25" />
+            </g>
+            <g class="hill-layer hill-layer-2">
+              <path
+                d="M0,75 4,75 8,73 12,75 16,80 20,84 24,84 28,85 32,88 36,90 40,89 44,90 48,95 52,100 56,101 60,99 64,100 68,101 72,100 76,98 80,99 84,102 88,101 92,96 96,95 100,100 104,104 108,106 112,107 116,111 120,114 124,113 128,112 132,116 136,122 140,122 144,118 148,115 152,114 156,111 160,106 164,104 168,106 172,106 176,101 180,96 184,95 188,94 192,91 196,88 200,88 204,91 208,91 212,88 216,88 220,92 224,95 228,95 232,96 236,99 240,99 244,97 248,96 252,100 256,105 260,105 264,104 268,104 272,106 276,105 280,104 284,106 288,111 292,112 296,109 300,108 304,110 308,112 312,112 316,112 320,113 324,114 328,110 332,105 336,104 340,107 344,106 348,103 352,103 356,105 360,106 364,104 368,105 372,111 376,115 380,115 384,115 388,117 392,120 396,119 400,120 404,125 408,130 412,130 416,128 420,129 424,133 428,135 432,132 436,130 440,131 444,129 448,123 452,118 456,118 460,119 464,117 468,114 472,114 476,114 480,110 484,106 488,106 492,109 496,109 500,105 504,103 508,103 512,102 516,98 520,96 524,98 528,99 532,94 536,89 540,87 544,88 548,86 552,83 556,82 560,83V192H0Z"
+                fill="#4d613d" />
+              <polyline pathLength="1"
+                points="0,75 4,75 8,73 12,75 16,80 20,84 24,84 28,85 32,88 36,90 40,89 44,90 48,95 52,100 56,101 60,99 64,100 68,101 72,100 76,98 80,99 84,102 88,101 92,96 96,95 100,100 104,104 108,106 112,107 116,111 120,114 124,113 128,112 132,116 136,122 140,122 144,118 148,115 152,114 156,111 160,106 164,104 168,106 172,106 176,101 180,96 184,95 188,94 192,91 196,88 200,88 204,91 208,91 212,88 216,88 220,92 224,95 228,95 232,96 236,99 240,99 244,97 248,96 252,100 256,105 260,105 264,104 268,104 272,106 276,105 280,104 284,106 288,111 292,112 296,109 300,108 304,110 308,112 312,112 316,112 320,113 324,114 328,110 332,105 336,104 340,107 344,106 348,103 352,103 356,105 360,106 364,104 368,105 372,111 376,115 380,115 384,115 388,117 392,120 396,119 400,120 404,125 408,130 412,130 416,128 420,129 424,133 428,135 432,132 436,130 440,131 444,129 448,123 452,118 456,118 460,119 464,117 468,114 472,114 476,114 480,110 484,106 488,106 492,109 496,109 500,105 504,103 508,103 512,102 516,98 520,96 524,98 528,99 532,94 536,89 540,87 544,88 548,86 552,83 556,82 560,83"
+                stroke="#a2b771" stroke-width="1.25" />
+            </g>
+            <g class="hill-layer hill-layer-3">
+              <path
+                d="M0,129 4,124 8,121 12,123 16,124 20,121 24,116 28,115 32,114 36,111 40,107 44,111 48,116 52,117 56,114 60,114 64,117 68,119 72,120 76,121 80,125 84,127 88,125 92,123 96,126 100,131 104,132 108,132 112,134 116,136 120,136 124,134 128,135 132,138 136,138 140,134 144,131 148,130 152,129 156,126 160,124 164,125 168,127 172,124 176,120 180,121 184,124 188,126 192,126 196,128 200,132 204,133 208,130 212,130 216,134 220,138 224,139 228,138 232,141 236,142 240,140 244,138 248,141 252,145 256,146 260,144 264,143 268,145 272,145 276,144 280,145 284,149 288,151 292,149 296,146 300,147 304,148 308,147 312,145 316,145 320,146 324,143 328,138 332,137 336,139 340,140 344,137 348,135 352,135 356,133 360,128 364,125 368,126 372,127 376,123 380,118 384,115 388,114 392,112 396,109 400,109 404,112 408,112 412,107 416,104 420,105 424,106 428,105 432,104 436,105 440,105 444,102 448,98 452,98 456,101 460,101 464,99 468,97 472,98 476,96 480,91 484,89 488,90 492,90 496,85 500,79 504,77 508,76 512,72 516,70 520,72 524,74 528,72 532,67 536,66 540,68 544,68 548,67 552,66 556,68 560,67V192H0Z"
+                fill="#35452b" />
+              <polyline pathLength="1"
+                points="0,129 4,124 8,121 12,123 16,124 20,121 24,116 28,115 32,114 36,111 40,107 44,111 48,116 52,117 56,114 60,114 64,117 68,119 72,120 76,121 80,125 84,127 88,125 92,123 96,126 100,131 104,132 108,132 112,134 116,136 120,136 124,134 128,135 132,138 136,138 140,134 144,131 148,130 152,129 156,126 160,124 164,125 168,127 172,124 176,120 180,121 184,124 188,126 192,126 196,128 200,132 204,133 208,130 212,130 216,134 220,138 224,139 228,138 232,141 236,142 240,140 244,138 248,141 252,145 256,146 260,144 264,143 268,145 272,145 276,144 280,145 284,149 288,151 292,149 296,146 300,147 304,148 308,147 312,145 316,145 320,146 324,143 328,138 332,137 336,139 340,140 344,137 348,135 352,135 356,133 360,128 364,125 368,126 372,127 376,123 380,118 384,115 388,114 392,112 396,109 400,109 404,112 408,112 412,107 416,104 420,105 424,106 428,105 432,104 436,105 440,105 444,102 448,98 452,98 456,101 460,101 464,99 468,97 472,98 476,96 480,91 484,89 488,90 492,90 496,85 500,79 504,77 508,76 512,72 516,70 520,72 524,74 528,72 532,67 536,66 540,68 544,68 548,67 552,66 556,68 560,67"
+                stroke="#829967" stroke-width="1.25" />
+            </g>
+            <g class="hill-layer hill-layer-4">
+              <path
+                d="M0,113 4,112 8,116 12,121 16,122 20,120 24,120 28,123 32,125 36,124 40,126 44,131 48,133 52,131 56,129 60,132 64,136 68,137 72,138 76,140 80,143 84,142 88,140 92,142 96,147 100,149 104,147 108,145 112,146 116,145 120,141 124,140 128,143 132,145 136,143 140,141 144,142 148,145 152,146 156,146 160,150 164,154 168,155 172,152 176,152 180,156 184,159 188,160 192,161 196,164 200,166 204,164 208,163 212,166 216,172 220,173 224,172 228,173 232,176 236,176 240,173 244,173 248,176 252,176 256,172 260,168 264,167 268,168 272,165 276,163 280,165 284,166 288,163 292,158 296,158 300,160 304,161 308,159 312,158 316,160 320,158 324,154 328,152 332,155 336,158 340,156 344,153 348,153 352,153 356,151 360,149 364,150 368,154 372,153 376,149 380,147 384,148 388,148 392,146 396,146 400,148 404,150 408,147 412,145 416,147 420,152 424,153 428,152 432,154 436,156 440,155 444,153 448,154 452,159 456,162 460,161 464,160 468,162 472,163 476,160 480,157 484,158 488,159 492,155 496,149 500,146 504,146 508,145 512,141 516,140 520,141 524,138 528,132 532,128 536,129 540,129 544,127 548,123 552,122 556,121 560,116V192H0Z"
+                fill="#1f281c" />
+              <polyline pathLength="1"
+                points="0,113 4,112 8,116 12,121 16,122 20,120 24,120 28,123 32,125 36,124 40,126 44,131 48,133 52,131 56,129 60,132 64,136 68,137 72,138 76,140 80,143 84,142 88,140 92,142 96,147 100,149 104,147 108,145 112,146 116,145 120,141 124,140 128,143 132,145 136,143 140,141 144,142 148,145 152,146 156,146 160,150 164,154 168,155 172,152 176,152 180,156 184,159 188,160 192,161 196,164 200,166 204,164 208,163 212,166 216,172 220,173 224,172 228,173 232,176 236,176 240,173 244,173 248,176 252,176 256,172 260,168 264,167 268,168 272,165 276,163 280,165 284,166 288,163 292,158 296,158 300,160 304,161 308,159 312,158 316,160 320,158 324,154 328,152 332,155 336,158 340,156 344,153 348,153 352,153 356,151 360,149 364,150 368,154 372,153 376,149 380,147 384,148 388,148 392,146 396,146 400,148 404,150 408,147 412,145 416,147 420,152 424,153 428,152 432,154 436,156 440,155 444,153 448,154 452,159 456,162 460,161 464,160 468,162 472,163 476,160 480,157 484,158 488,159 492,155 496,149 500,146 504,146 508,145 512,141 516,140 520,141 524,138 528,132 532,128 536,129 540,129 544,127 548,123 552,122 556,121 560,116"
+                stroke="#506941" stroke-width="1.25" />
+            </g>
             <path d="M4 108l-3 7h6Z" fill="#1f281c" />
             <path d="M8 105l-3 14h6Z" fill="#1f281c" />
             <path d="M12 109l-3 15h6Z" fill="#1f281c" />
@@ -740,6 +1170,25 @@
             </svg></button>
           <span role="status"></span>
         </div>
+        <details class="contact-compose">
+          <summary><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="m3 7 9 6 9-6" />
+            </svg>Write a message<span aria-hidden="true" class="contact-expand">+</span></summary>
+          <div class="contact-reveal">
+            <div class="contact-fields">
+              <p>Prepare an email in your own email app. Nothing is sent or stored on this website.</p>
+              <label for="visitor-email">Your email</label><input id="visitor-email" type="email" maxlength="120"
+                autocomplete="email" required>
+              <label for="visitor-phone">Phone (optional)</label><input id="visitor-phone" type="tel" maxlength="40"
+                autocomplete="tel">
+              <label for="visitor-message">Message</label><textarea id="visitor-message" rows="4" maxlength="1200"
+                required placeholder="Tell me what you have in mind…"></textarea>
+              <button class="btn primary contact-mail" type="button">Open email draft</button>
+              <p class="contact-form-status" role="status"></p>
+            </div>
+          </div>
+        </details>
         <div class="socials" role="group" aria-label="Social profiles">
           <a href="https://github.com/Adityagaur7078" target="_blank" rel="noopener noreferrer" aria-label="GitHub"
             title="GitHub"><svg aria-hidden="true" class="icon">
@@ -762,10 +1211,45 @@
     </section>
   </main>
   <footer class="wrap">
-    <p>© 2026 Aditya Gaur</p>
+    <p>© 2027 Aditya Gaur</p>
     <a href="#home">Back to top</a>
   </footer>
-  <dialog aria-labelledby="viewer-title">
+  <button class="assistant-launch" id="assistant-launch" type="button" aria-label="Open portfolio assistant"
+    aria-haspopup="dialog" aria-controls="assistant-panel" aria-expanded="false" hidden>
+    <span class="bot-launch-icon"><svg class="icon" aria-hidden="true">
+        <use href="#i-bot" />
+      </svg></span><span class="bot-launch-label">Chat</span>
+  </button>
+  <dialog class="assistant-panel" id="assistant-panel" aria-labelledby="assistant-title">
+    <header class="assistant-head">
+      <div class="assistant-mark" aria-hidden="true"><svg class="icon">
+          <use href="#i-bot" />
+        </svg></div>
+      <div>
+        <h2 id="assistant-title">Portfolio assistant</h2>
+        <p>Ask about Aditya</p>
+      </div>
+      <button class="assistant-close" type="button" aria-label="Close assistant"><svg class="icon" aria-hidden="true">
+          <use href="#i-close" />
+        </svg></button>
+    </header>
+    <div class="assistant-chat" role="log" aria-live="polite" aria-relevant="additions text" tabindex="0"></div>
+    <div class="assistant-suggestions" aria-label="Suggested questions"></div>
+    <div class="assistant-compose">
+      <label class="sr-only" for="assistant-question">Ask about Aditya</label>
+      <input type="text" id="assistant-question" maxlength="240" autocomplete="off" placeholder="Ask about his work…">
+      <button type="button" class="assistant-send" aria-label="Send question"><svg class="icon" viewBox="0 0 24 24"
+          aria-hidden="true">
+          <path d="m4 5 17 7-17 7 4-7-4-7Zm4 7h13" />
+        </svg></button>
+    </div>
+    <div class="assistant-note">
+      <p>Public career information only. Avoid sharing private details.</p>
+      <button class="ai-opt-in" type="button" hidden>Enable AI (18+)</button>
+      <span class="ai-disclosure" hidden>AI questions are processed by Gemini under its free-tier data terms.</span>
+    </div>
+  </dialog>
+  <dialog class="project-viewer" aria-labelledby="viewer-title">
     <div class="viewer-window">
       <div class="viewer-head">
         <h2 id="viewer-title"></h2>

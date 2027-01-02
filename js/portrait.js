@@ -24,8 +24,9 @@ function paintPortrait(context, width, height, map, animate = false, cssWidth = 
     const top = Math.max(0, Math.floor(y - r - .5)), bottom = Math.min(height - 1, Math.ceil(y + r + .5));
     for (let yy = top; yy <= bottom; yy++) {
       for (let xx = left; xx <= right; xx++) {
-        const d = Math.sqrt((xx + .5 - x) ** 2 + (yy + .5 - y) ** 2);
-        const opacity = Math.round(255 * alpha * clamp(r + .5 - d));
+        const dx = xx + .5 - x, dy = yy + .5 - y;
+        const coverage = clamp(r + .5 - Math.hypot(dx, dy));
+        const opacity = Math.round(255 * alpha * coverage);
         if (!opacity) continue;
         const k = (yy * width + xx) * 4;
         // Resolve ties consistently, regardless of arrival order.
@@ -55,12 +56,13 @@ function paintPortrait(context, width, height, map, animate = false, cssWidth = 
       const average = (value * 2 + sum) / (2 + count);
       const tone = clamp((average + .38 * (value - average) - 21) / 210);
       const density = 1 - tone ** 1.245;
-      const px = x + (random() - .5) * pitch * .18, py = y + (random() - .5) * pitch * .18;
+      const jitter = .18;
+      const px = x + (random() - .5) * pitch * jitter, py = y + (random() - .5) * pitch * jitter;
       const phase = clamp(.55 * v + .12 * u + .33 * random());
       const size = .12 + .442 * density ** .82;
       const graphite = Math.round(7 + 36 * smooth((tone - .035) / .37));
-      point(px, py, pitch * size, (.70 + .3 * density) * (count < 3 ? .8 : 1), graphite, phase);
       const white = smooth((tone - .40) / .55);
+      point(px, py, pitch * size, (.70 + .3 * density) * (count < 3 ? .8 : 1), graphite, phase);
       if (white > .01) point(px + pitch * .5, py + step / 3, pitch * (.12 + .29 * white), white * .70, 255, phase);
     }
   }
@@ -160,15 +162,15 @@ function codeToPortrait(overlay, portrait) {
   overlay.width = Math.round(width * ratio);
   overlay.height = Math.round(height * ratio);
   ctx.scale(ratio, ratio);
-  const size = Math.min(5.1, Math.max(3.4, width * .008));
+  const size = Math.min(7.4, Math.max(4.8, width * .011));
   const cx = width / 2, cy = height * (width <= 760 ? .365 : .47);
   const palette = getComputedStyle(document.documentElement);
   const accent = palette.getPropertyValue('--accent').trim(), ink = palette.getPropertyValue('--text').trim();
   const clamp = n => Math.min(1, Math.max(0, n));
   const smooth = t => t * t * (3 - 2 * t);
-  const mark = codeDots().map(pt => ({
+  const mark = codeDots().map((pt, i) => ({
     ...pt, x: cx + pt.x * size, y: cy + pt.y * size,
-    start: (pt.x + 15) * .005 + Math.random() * .08
+    bit: (i * 7 + Math.round(pt.y)) & 1, start: (pt.x + 15) * .005 + Math.random() * .08
   }));
   const drops = portrait.destinations.map((end, i) => {
     const source = mark[(i * 73) % mark.length];
@@ -186,6 +188,12 @@ function codeToPortrait(overlay, portrait) {
     ctx.moveTo(x + r, y);
     ctx.arc(x, y, r, 0, Math.PI * 2);
   }
+  function digit(x, y, r, bit) {
+    if (r < .18) return;
+    ctx.font = '600 ' + (r * 2.45) + 'px ui-monospace, monospace';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(String(bit), x, y);
+  }
   return function frame(time) {
     ctx.clearRect(0, 0, width, height);
     const departure = smooth(clamp((time - .55) / .46));
@@ -196,15 +204,17 @@ function codeToPortrait(overlay, portrait) {
         if (pt.accent !== highlight) continue;
         const assemble = smooth(clamp((time - pt.start) / .2));
         const spread = 1 + (1 - assemble) * .42;
-        dot(cx + (pt.x - cx) * spread, cy + (pt.y - cy) * spread, size * .39 * assemble * (1 - departure));
+        digit(cx + (pt.x - cx) * spread, cy + (pt.y - cy) * spread, size * .45 * assemble * (1 - departure), pt.bit);
       }
       if (time > .53) for (const p of drops) {
         if (p.source.accent !== highlight || time <= p.begin || time >= p.land) continue;
         const t = smooth((time - p.begin) / (p.land - p.begin));
         const arc = 4 * t * (1 - t);
-        dot(p.source.x + (p.x - p.source.x) * t + arc * p.arcX,
-          p.source.y + (p.y - p.source.y) * t + arc * p.arcY,
-          (.85 + (p.r - .85) * t) * Math.min(1, t * 18));
+        const x = p.source.x + (p.x - p.source.x) * t + arc * p.arcX;
+        const y = p.source.y + (p.y - p.source.y) * t + arc * p.arcY;
+        const r = (.85 + (p.r - .85) * t) * Math.min(1, t * 18);
+        if (t < .40) digit(x, y, size * .30 * (1 - t), p.source.bit);
+        else dot(x, y, r);
       }
       ctx.fill();
     }

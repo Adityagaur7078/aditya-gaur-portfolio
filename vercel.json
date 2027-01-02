@@ -10,7 +10,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'sha256-uQm/wyhB45yOE5+w2N11MJ9UC8ZqIdo3ycagQ+oKOsg=' 'sha256-yUER0+hkA2MxlNOQohiDoejEvwcJNI9sj6vtk8Xq67M='; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; img-src 'self'; font-src 'self'; connect-src 'self'; frame-src https://gati-tawny-tau.vercel.app https://bite-loop.vercel.app https://javascript-mini-projects-seven-alpha.vercel.app; frame-ancestors 'none'"
+          "value": "default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'sha256-uQm/wyhB45yOE5+w2N11MJ9UC8ZqIdo3ycagQ+oKOsg=' 'sha256-yUER0+hkA2MxlNOQohiDoejEvwcJNI9sj6vtk8Xq67M='; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; img-src 'self'; font-src 'self'; connect-src 'self' https://api.github.com/users/Adityagaur7078 https://api.github.com/users/Adityagaur7078/repos; frame-src https://gati-tawny-tau.vercel.app https://bite-loop.vercel.app https://javascript-mini-projects-seven-alpha.vercel.app; frame-ancestors 'none'"
         },
         {
           "key": "X-Frame-Options",
@@ -39,6 +39,14 @@
         {
           "key": "X-DNS-Prefetch-Control",
           "value": "off"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000"
+        },
+        {
+          "key": "X-Permitted-Cross-Domain-Policies",
+          "value": "none"
         }
       ]
     }

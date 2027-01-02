@@ -21,6 +21,7 @@ export const publicFiles = [
   'css/styles.css',
   'index.html',
   'js/main.js',
+  'js/assistant.js',
   'js/portrait-data.js',
   'js/portrait.js',
   'vendor/gsap.min.js',
@@ -50,7 +51,8 @@ function policy(html, standalone) {
     "script-src-attr 'none'",
     'style-src ' + (standalone ? hashes(html, 'style') : "'self'"), "style-src-attr 'none'",
     'img-src ' + local, 'font-src ' + local,
-    'connect-src ' + (standalone ? 'blob:' : "'self'"),
+    'connect-src ' + (standalone ? 'blob:' : "'self'") +
+    ' https://api.github.com/users/Adityagaur7078 https://api.github.com/users/Adityagaur7078/repos',
     'frame-src ' + Object.values(demos).map(url => new URL(url).origin).join(' ')
   ].join('; ');
 }
@@ -58,8 +60,8 @@ function policy(html, standalone) {
 // Vercel also sends frame-ancestors as an HTTP header. Browsers ignore
 // that directive inside a meta element.
 export function applyMeta(html, standalone = false) {
-  const bare = html.replace(/  <meta http-equiv="Content-Security-Policy"[^>]*>\r?\n/g, '')
-    .replace(/  <meta name="referrer"[^>]*>\r?\n/g, '');
+  const bare = html.replace(/^[ \t]*<meta\b(?=[^>]*\bhttp-equiv\s*=\s*["']Content-Security-Policy["'])[^>]*>[ \t]*\r?\n?/gim, '')
+    .replace(/^[ \t]*<meta\b(?=[^>]*\bname\s*=\s*["']referrer["'])[^>]*>[ \t]*\r?\n?/gim, '');
   const charset = '<meta charset="utf-8">';
   assert(bare.includes(charset));
   return bare.replace(charset, () => charset + '\n  <meta http-equiv="Content-Security-Policy" content="' +
@@ -75,7 +77,9 @@ export function headers(html) {
     'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), display-capture=(), clipboard-read=(), clipboard-write=(self)',
     'Cross-Origin-Opener-Policy': 'same-origin',
     'Cross-Origin-Resource-Policy': 'same-origin',
-    'X-DNS-Prefetch-Control': 'off'
+    'X-DNS-Prefetch-Control': 'off',
+    'Strict-Transport-Security': 'max-age=31536000',
+    'X-Permitted-Cross-Domain-Policies': 'none'
   };
 }
 
@@ -105,29 +109,14 @@ export function assertSecurity() {
     assert(script.includes("['" + id + "', '" + url + "']"), 'Check demo allowlist for ' + id);
   }
   assert(script.includes('link.origin === location.origin') && script.includes('link.href !== demos.get('));
-  const sandbox = script.search(
-    /frame\.setAttribute\(\s*'sandbox'\s*,\s*'allow-scripts allow-forms allow-same-origin'\s*\)/
-  );
-
-  const frameSource = script.search(
-    /frame\.src\s*=\s*link\.href/
-  );
-
-  assert(
-    sandbox !== -1 && frameSource !== -1 && sandbox < frameSource,
-    'Configure iframe sandbox before assigning its source.'
-  );
-
-  assert(
-    /frame\.referrerPolicy\s*=\s*'no-referrer'/.test(script),
-    'Missing iframe referrer protection.'
-  );
-
-  assert(
-    /redirect\s*:\s*'error'/.test(script) &&
-    /target\.opener\s*=\s*null/.test(script),
-    'Missing redirect or opener protection.'
-  );
+  const sandbox = script.search(/frame\s*\.\s*setAttribute\s*\(\s*['"]sandbox['"]\s*,\s*['"]allow-scripts allow-forms allow-same-origin['"]\s*\)/);
+  const frameSource = script.search(/frame\s*\.\s*src\s*=\s*link\s*\.\s*href\b/);
+  assert(sandbox >= 0 && frameSource > sandbox, 'Set sandbox before assigning demo source.');
+  assert(/frame\s*\.\s*referrerPolicy\s*=\s*['"]no-referrer['"]/.test(script), 'Missing iframe referrer protection.');
+  assert(/redirect\s*:\s*['"]error['"]/.test(script) && /target\s*\.\s*opener\s*=\s*null\b/.test(script), 'Missing redirect or opener protection.');
+  const assistant = read('js/assistant.js');
+  assert(assistant.includes("const OWNER = 'Adityagaur7078'"), 'Check the public data source.');
+  assert(!/\.innerHTML\s*=|eval\(|new Function\(/.test(assistant), 'Assistant must render plain text.');
   return html;
 }
 

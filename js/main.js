@@ -16,7 +16,7 @@ window.gsap?.ticker.lagSmoothing(0);
 // Exact solution of a critically damped spring. A single animation follows
 // successive wheel ticks with continuous velocity, independent of refresh rate.
 function glideStep(position, speed, goal, dt) {
-  const omega = 21, gap = position - goal;
+  const omega = 16, gap = position - goal;
   const damping = Math.exp(-omega * dt);
   const drift = (speed + omega * gap) * dt;
   return {
@@ -28,7 +28,6 @@ function glideStep(position, speed, goal, dt) {
 // Only interpolate large, discrete wheel steps. Small precision trackpad
 // gestures, touch, keyboard, zoom and the dialog's own scrolling stay native.
 function wheelGlide(getLimit, onWheel) {
-  const dialog = $('dialog');
   let frame = 0, goal = 0, position = 0, speed = 0, previous = 0, precisionUntil = 0;
   const stop = () => {
     if (frame) cancelAnimationFrame(frame);
@@ -37,7 +36,7 @@ function wheelGlide(getLimit, onWheel) {
   };
   function move(now) {
     frame = 0;
-    if (reduceMotion.matches || dialog.open ||
+    if (document.documentElement.classList.contains('entering') || reduceMotion.matches || $('dialog[open]') ||
       Math.abs(scrollY - position) > 2) { stop(); return; }
     const dt = Math.min(.075, Math.max(.001, (now - previous) / 1000));
     previous = now;
@@ -51,22 +50,23 @@ function wheelGlide(getLimit, onWheel) {
     frame = requestAnimationFrame(move);
   }
   function wheel(e) {
+    if (document.documentElement.classList.contains('entering')) { stop(); if (e.cancelable) e.preventDefault(); return; }
     if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey ||
       Math.abs(e.deltaX) > Math.abs(e.deltaY) || !e.deltaY ||
-      e.target.closest?.('dialog,textarea,select,[contenteditable]')) { stop(); return; }
+      e.target.closest?.('dialog,#nav,input,textarea,select,[contenteditable]')) { stop(); return; }
     onWheel();
     const now = performance.now();
     const delta = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1);
-    if (!e.deltaMode && Math.abs(delta) < 44) precisionUntil = now + 170;
+    if (!e.deltaMode && Math.abs(delta) < 50) precisionUntil = now + 210;
     if (!e.cancelable || reduceMotion.matches || now < precisionUntil) { stop(); return; }
     const limit = getLimit();
-    if (!frame || (goal - position) * delta < 0 || Math.abs(scrollY - position) > 2) {
+    if (!frame || Math.abs(scrollY - position) > 2) {
       stop();
       goal = position = scrollY;
       previous = now - 8;
     }
-    const room = innerHeight * .68;
-    const next = Math.max(0, Math.min(limit, Math.min(position + room, Math.max(position - room, goal + delta * .86))));
+    const room = innerHeight * .76;
+    const next = Math.max(0, Math.min(limit, Math.min(position + room, Math.max(position - room, goal + delta * .94))));
     if (!frame && Math.abs(next - position) < .5) return;
     e.preventDefault();
     goal = next;
@@ -84,7 +84,7 @@ function wheelGlide(getLimit, onWheel) {
 // and eases off over each label, while the centre keeps moving forward.
 function pillBounds(start, end, t, hops) {
   const distance = end.center - start.center;
-  const reach = Math.min(Math.abs(distance) * .57, 69);
+  const reach = Math.min(Math.abs(distance) * .38, 45);
   const rhythm = .97 + .03 * Math.sin(Math.PI * hops * t) ** 2;
   const stretch = reach * rhythm * Math.sin(Math.PI * t) ** 2;
   const width = start.width + (end.width - start.width) * t + stretch;
@@ -97,13 +97,15 @@ function navigation() {
   const sections = all('main > section');
   const mobile = matchMedia('(max-width:760px)');
   let active, pill, scrollTween, target, raf = 0, tops = [], limit = 0;
-  let menuTimer, pending;
+  let pending;
   const write = (left, width) => {
-    // Transform a fixed rail instead of changing layout on every frame.
-    marker.style.transform = 'translate3d(' + left + 'px,0,0) scaleX(' + width / 80 + ')';
+    // Move an isolated rounded rectangle. Changing its width preserves real
+    // corner radii instead of stretching the corners with scaleX.
+    marker.style.width = width + 'px';
+    marker.style.transform = 'translate3d(' + left + 'px,0,0)';
   };
   function mark(link, mode) {
-    if (link === talk || !link) {
+    if (mobile.matches || link === talk || !link) {
       pill?.kill();
       marker.style.opacity = '0';
       return;
@@ -125,7 +127,7 @@ function navigation() {
     }
     const state = { t: 0 };
     pill = gsap.to(state, {
-      t: 1, duration: mode === 'click' ? .61 + .102 * hops : .64, ease: 'sine.inOut',
+      t: 1, duration: mode === 'click' ? .61 + .063 * hops : .53, ease: 'sine.inOut',
       onUpdate() {
         const rect = pillBounds(start, end, state.t, hops);
         write(rect.left, rect.width);
@@ -155,10 +157,10 @@ function navigation() {
     if (!pill?.isActive()) mark(active, 'snap');
   }
   function setMenu(open) {
-    clearTimeout(menuTimer);
     header.classList.toggle('expanded', open);
     menu.setAttribute('aria-expanded', String(open));
     menu.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+    nav.inert = mobile.matches && !open;
     if (open) mark(active, 'snap');
   }
   menu.addEventListener('click', e => {
@@ -170,7 +172,8 @@ function navigation() {
     if (!header.contains(e.target)) setMenu(false);
   });
   header.addEventListener('focusout', e => { if (!header.contains(e.relatedTarget)) setMenu(false) });
-  mobile.addEventListener('change', () => setMenu(false));
+  mobile.addEventListener('change', () => { setMenu(false); measure(); });
+  setMenu(false);
   function interrupt() {
     if (pending) { clearTimeout(pending); pending = null; }
     if (!target) return;
@@ -189,11 +192,9 @@ function navigation() {
     const y = Math.max(0, Math.min(limit, tops[index] - header.offsetHeight));
     const scroll = { y: scrollY };
     const finish = () => { target = null; track(); };
-    if (mobile.matches) {
-      menuTimer = setTimeout(() => {
-        if (nav.contains(document.activeElement)) menu.focus({ preventScroll: true });
-        setMenu(false);
-      }, motionOK() ? 1040 : 0);
+    if (mobile.matches && header.classList.contains('expanded')) {
+      if (nav.contains(document.activeElement)) menu.focus({ preventScroll: true });
+      setMenu(false);
     }
     if (!motionOK() || Math.abs(y - scrollY) < 1) {
       window.scrollTo(0, y);
@@ -201,7 +202,7 @@ function navigation() {
       return;
     }
     scrollTween = gsap.to(scroll, {
-      y, duration: .79 + Math.min(.57, Math.abs(scrollY - y) / 7200), ease: 'sine.inOut',
+      y, duration: .82 + Math.min(.52, Math.abs(scrollY - y) / 6500), ease: 'sine.inOut',
       onUpdate: () => window.scrollTo(0, scroll.y), onComplete: finish
     });
   }
@@ -221,12 +222,14 @@ function navigation() {
         setTimeout(() => link.classList.remove('speaking'), 670);
         pending = setTimeout(() => visit(section), 135);
       } else {
-        if (motionOK() && link.matches('.explore,.resume-link')) {
+        if (motionOK() && link.matches('.explore')) {
+          link.classList.add('launching');
+          setTimeout(() => link.classList.remove('launching'), 680);
+        } else if (motionOK() && link.matches('.resume-link')) {
           const icon = $('.icon', link);
           gsap.fromTo(icon, { y: 0, opacity: 1 }, {
-            y: link.matches('.explore') ? 24 : -24, opacity: 0,
-            duration: .19, ease: 'power2.in', onComplete: () => gsap.fromTo(icon,
-              { y: link.matches('.explore') ? -22 : 22 }, { y: 0, opacity: 1, duration: .28, clearProps: 'transform,opacity' })
+            y: -24, opacity: 0, duration: .19, ease: 'power2.in',
+            onComplete: () => gsap.fromTo(icon, { y: 22 }, { y: 0, opacity: 1, duration: .28, clearProps: 'transform,opacity' })
           });
         }
         visit(section);
@@ -273,18 +276,20 @@ function opening() {
     flight?.kill();
     portrait?.deposit(1);
     root.classList.remove('entering');
+    window.scrollTo(0, 0);
     overlay.remove();
     if (skipped) { controls.abort(); return; }
     entrance = gsap.timeline({ defaults: { ease: 'power3.out' }, onComplete: () => controls.abort() });
     entrance.from('.header,.role', { opacity: 0, duration: .38, stagger: .04, clearProps: 'opacity' }, 0)
-      .from('h1 span', {
-        xPercent: i => i ? 30 : -30, rotationY: i => i ? -14 : 14, transformPerspective: 950,
-        opacity: 0, stagger: .055, duration: .66, clearProps: 'transform,opacity'
-      }, 0)
+      .from('h1 b', {
+        yPercent: 139, rotation: i => i ? -3 : 3, opacity: 0,
+        stagger: .13, duration: .84, ease: 'power4.out', clearProps: 'transform,opacity'
+      }, .035)
+      .from('h1 i', { scale: 0, opacity: 0, duration: .32, ease: 'back.out(1.7)', clearProps: 'transform,opacity' }, .60)
       .from('.summary,.intro .actions,.baseline,.status', {
-        opacity: 0, duration: .42, stagger: .045,
-        clearProps: 'opacity'
-      }, .1);
+        y: 9, opacity: 0, duration: .42, stagger: .038,
+        clearProps: 'transform,opacity'
+      }, .25);
   }
   if (!paint) { finish(true); return; }
   const clock = { time: 0 };
@@ -295,8 +300,14 @@ function opening() {
   });
   timer = setTimeout(skip, 2650);
   controls.signal.addEventListener('abort', () => clearTimeout(timer), { once: true });
-  for (const event of ['pointerdown', 'wheel', 'keydown', 'touchstart', 'resize', 'scroll']) {
-    addEventListener(event, skip, { passive: true, signal: controls.signal });
+  // Block scrolling while the loader is visible; clicks never dismiss it.
+  function holdInput(event) {
+    if (!root.classList.contains('entering')) return;
+    if (event.type === 'keydown' && !['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' ', 'Tab'].includes(event.key)) return;
+    if (event.cancelable) event.preventDefault();
+  }
+  for (const event of ['wheel', 'touchmove', 'keydown']) {
+    addEventListener(event, holdInput, { capture: true, passive: false, signal: controls.signal });
   }
   reduceMotion.addEventListener('change', skip, { signal: controls.signal });
 }
@@ -358,7 +369,7 @@ function toolHighlights() {
 // Sample the illustrated route once. Only the cab and its trail move. The
 // SVG viewBox keeps them registered with the map at every display width.
 function driveRoute(svg) {
-  const path = $('.trip-path', svg), car = $('.cab', svg);
+  const path = $('.trip-path', svg), car = $('.cab', svg), pickup = $('.trip-pickup', svg), arrival = $('.trip-arrival', svg);
   const length = path.getTotalLength();
   const count = 160;
   const points = Array.from({ length: count + 1 }, (_, i) => {
@@ -375,6 +386,10 @@ function driveRoute(svg) {
     const lerp = key => a[key] + (b[key] - a[key]) * fraction;
     car.setAttribute('transform', 'translate(' + lerp('x') + ' ' + lerp('y') + ') rotate(' + lerp('angle') + ')');
     path.style.strokeDasharray = p + ' 1';
+    const first = phase(p, 0, .27), last = phase(p, .72, 1);
+    pickup?.setAttribute('opacity', String(.76 * (1 - first)));
+    arrival?.setAttribute('opacity', String(.85 * last));
+    arrival?.querySelectorAll('circle').forEach((c, i) => c.setAttribute('r', String(14 + i * 10 + 6 * Math.sin(last * Math.PI))));
   };
 }
 
@@ -401,7 +416,7 @@ function reveals() {
   }
   const { scroll } = Motion;
   const scenes = [];
-  const names = all('h1 b');
+  const names = all('h1 span');
   let heroHeight = 1, lastHero, scheduled = 0;
   const track = (target, paint, range = scrollRange) => scenes.push({ target, paint, range });
   // Every property below is a function of position alone, including on reverse.
@@ -423,22 +438,63 @@ function reveals() {
       end: top - viewport + .89 * room
     };
   });
-  for (const row of all('.tags')) {
-    const tags = [...row.children];
-    track(row, p => tags.forEach((tag, i) => {
-      const t = phase(p - i * .42 / tags.length, 0, .58);
-      tag.style.opacity = .86 + .14 * t;
-      tag.style.transform = 'translateX(' + (-6 * (1 - t)) + 'px)';
-    }));
-  }
+  // The artwork uses one scroll position as its playhead. Stopping or reversing
+  // the scroll never restarts a tween or triggers a visibility threshold.
+  const artRange = (top, height, viewport, bar, limit) => {
+    const room = Math.max(1, viewport - bar);
+    const visible = Math.min(.42 * height, .44 * room);
+    return {
+      start: top - viewport + visible,
+      end: Math.max(top - viewport + visible + 1, Math.min(limit, top - viewport + Math.min(height + .30 * room, .94 * room)))
+    };
+  };
+  const burger = $('.burger-art');
+  const ingredients = all('.burger-art [data-ingredient]');
+  const starts = [0, -18, -34, -51, -68, -88];
+  track(burger, p => {
+    ingredients.forEach((layer, i) => {
+      const t = phase(p, .04 + i * .045, .48 + i * .075);
+      layer.setAttribute('transform', 'translate(0 ' + (starts[i] * (1 - t)) + ')');
+    });
+    $('.burger-rays', burger).style.opacity = .18 + .62 * phase(p, .68, .94);
+    $('.burger-shadow', burger).style.opacity = .40 + .38 * p;
+  }, artRange);
+  const mini = $('.js-art');
+  const cards = ['.js-central', '.js-weather', '.js-chart', '.js-dice', '.js-pointer'].map(s => $(s, mini));
+  const offsets = [[0, 16], [-28, -14], [30, -18], [-20, 24], [25, 20]];
+  const bars = all('.js-art .js-bar');
+  const connections = all('.js-connections path'), code = all('.js-code-lines path');
+  track(mini, p => {
+    cards.forEach((card, i) => {
+      const t = phase(p, i * .055, .58 + i * .08);
+      const [x, y] = offsets[i];
+      card.setAttribute('transform', 'translate(' + x * (1 - t) + ' ' + y * (1 - t) + ')');
+    });
+    connections.forEach((path, i) => { path.style.strokeDasharray = phase(p, i * .07, .65) + ' 1'; });
+    code.forEach((path, i) => line(path, phase(p, .36 + i * .1, .92)));
+    bars.forEach((bar, i) => bar.setAttribute('transform', 'translate(0 117) scale(1 ' + (.18 + .82 * phase(p, .32 + i * .075, .84 + i * .05)) + ') translate(0 -117)'));
+    $('.js-cloud', mini).setAttribute('transform', 'translate(' + (-15 * (1 - phase(p, .22, .70))) + ' 0)');
+    $('.js-sun', mini).style.opacity = .35 + .65 * phase(p, .15, .60);
+    const ring = $('.js-click', mini), tap = phase(p, .80, 1);
+    ring.setAttribute('r', String(9 + tap * 33));
+    ring.style.opacity = p > .8 ? .85 * Math.sin(Math.PI * tap) : 0;
+  }, artRange);
+  // Technology labels remain at their exact layout coordinates at every scroll position.
   const hills = $('.landscape');
   const stars = $('.starlight', hills), birds = $('.birds', hills), moon = $('.moon', hills);
-  const ridges = all('.landscape > polyline');
+  const ridges = all('.hill-layer polyline'), layers = all('.hill-layer');
+  const mists = $('.hill-mists', hills), comet = $('.sky-comet', hills);
   track(hills, p => {
     stars.style.opacity = .18 + .82 * phase(p, .14, 1);
+    layers.forEach((layer, i) => layer.setAttribute('transform', 'translate(0 ' + ((12 - i * 2) * (1 - phase(p, .05 + i * .07, .83))) + ')'));
+    mists.setAttribute('transform', 'translate(' + (-28 + 28 * p) + ' ' + (4 * (1 - p)) + ')');
+    mists.style.opacity = .12 + .11 * p;
+    comet.setAttribute('transform', 'translate(' + (130 * p) + ' ' + (25 * p) + ')');
+    comet.style.opacity = .75 * Math.sin(Math.PI * p);
+    const craters = $('.moon-craters', hills); if (craters) { craters.style.transform = 'translate(' + (-22 * (1 - p)) + 'px,' + (32 * (1 - p)) + 'px)'; craters.style.opacity = .20 * p; }
     moon.style.opacity = .18 + .82 * p;
-    moon.style.transform = 'translateY(' + (52 * (1 - p)) + 'px)';
-    birds.style.transform = 'translate(' + (-40 * (1 - p)) + 'px,' + (12 * (1 - p)) + 'px)';
+    moon.style.transform = 'translate(' + (-22 * (1 - p)) + 'px,' + (32 * (1 - p)) + 'px)';
+    birds.style.transform = 'translate(' + (-62 * (1 - p)) + 'px,' + (15 * (1 - p)) + 'px)';
     ridges.forEach((ridge, i) => line(ridge, phase(p - .08 * i, 0, .75)));
   });
   const paper = $('.paper'), trace = $('.trace rect', paper);
@@ -460,7 +516,7 @@ function reveals() {
     if (hero !== lastHero) {
       lastHero = hero;
       names.forEach((name, i) => {
-        name.style.transform = 'translate3d(' + ((i ? 1 : -1) * 33 * hero) + '%,0,0) scale(' + (1 + .105 * hero) + ')';
+        name.style.transform = 'translate3d(0,' + (-1 * (i ? 12 : 20) * hero) + 'px,0)';
       });
     }
     for (const scene of scenes) {
@@ -519,69 +575,82 @@ function buttonDetails() {
 function openPdf() {
   const open = $('.open-pdf');
   const label = $('.pdf-state', open);
-  let reset, busy = false;
+  let reset, busy = false, readyUrl = null;
   function show(phase, text) {
     clearTimeout(reset);
     if (phase) open.dataset.phase = phase;
     else delete open.dataset.phase;
     label.textContent = text;
+    open.setAttribute('aria-label', text === 'Open PDF' ? text : 'Open PDF, ' + text);
     if (!reduceMotion.matches && window.Motion) Motion.animate(label,
       { opacity: [.3, 1], transform: ['scale(.92)', 'scale(1)'] }, { duration: .27, ease: 'easeOut' });
   }
   function restore() {
-    if (busy || document.hidden || !open.dataset.phase) return;
+    if (busy || document.hidden || !open.dataset.phase || readyUrl) return;
     clearTimeout(reset);
     reset = setTimeout(() => show('', 'Open PDF'), open.dataset.phase === 'failed' ? 3600 : 1950);
+  }
+  function launch(url) {
+    let target;
+    try { target = window.open('', '_blank'); } catch { }
+    if (!target) return false;
+    try {
+      target.opener = null;
+      target.document.title = 'Aditya Gaur - Resume';
+      if (target.document.body) target.document.body.textContent = 'Opening Aditya Gaur’s resume…';
+      target.location.replace(url);
+      return true;
+    } catch { try { target.close(); } catch { } return false; }
+  }
+  function useReady() {
+    if (!readyUrl) return false;
+    if (!launch(readyUrl)) return false;
+    readyUrl = null;
+    show('ready', 'PDF ready');
+    return true;
   }
   document.addEventListener('visibilitychange', restore);
   window.addEventListener('focus', restore);
   open.addEventListener('click', async event => {
     if (!plainClick(event)) return;
     if (busy) { event.preventDefault(); return; }
-    if (open.protocol === 'file:' || !window.fetch) {
-      show('busy', 'Opening');
+    if (readyUrl) {
+      // A second, explicit click always has fresh user activation.
+      if (useReady()) event.preventDefault();
+      else {
+        // If a popup policy still blocks window.open, follow the native link.
+        readyUrl = null;
+        show('ready', 'PDF ready');
+      }
       restore();
       return;
     }
-    // Reserve the tab inside the user gesture so async verification can finish.
-    let target;
-    try { target = window.open('', '_blank'); } catch { }
-    if (!target) {
-      // If scripted popups are blocked, keep the real link as a fallback.
-      show('busy', 'Opening');
-      restore();
-      return;
-    }
+    if (open.protocol === 'file:' || !window.fetch) return;
     event.preventDefault();
     busy = true;
-    show('busy', 'Opening');
+    show('busy', 'Preparing');
     open.setAttribute('aria-busy', 'true');
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 15000);
-    const start = performance.now();
+    const began = performance.now();
     try {
-      target.opener = null;
-      const doc = target.document;
-      doc.title = 'Aditya Gaur — Resume';
-      if (doc.body) {
-        const palette = getComputedStyle(document.body);
-        Object.assign(doc.body.style, {
-          background: palette.backgroundColor, color: palette.color, font: '500 17px system-ui',
-          margin: '0', display: 'grid', placeItems: 'center', minHeight: '100vh'
-        });
-        doc.body.textContent = 'Opening Aditya Gaur’s résumé…';
-      }
       const pdf = await readResume(open.href, () => { }, controller.signal);
       if (await pdf.slice(0, 5).text() !== '%PDF-') throw Error('Invalid PDF header');
-      if (target.closed) { show('', 'Open PDF'); return; }
-      const url = URL.createObjectURL(pdf);
-      setTimeout(() => URL.revokeObjectURL(url), 120000);
-      target.location.replace(url);
-      const remaining = 480 - (performance.now() - start);
-      if (!reduceMotion.matches && remaining > 0) await new Promise(resolve => setTimeout(resolve, remaining));
+      readyUrl = URL.createObjectURL(pdf);
+      const url = readyUrl;
+      setTimeout(() => {
+        URL.revokeObjectURL(url);
+        if (readyUrl === url) { readyUrl = null; show('', 'Open PDF'); }
+      }, 120000);
+      // Give the preparing and ready states time to become visible before
+      // transferring focus. If browser activation expires, offer one more click.
+      if (!reduceMotion.matches) await new Promise(resolve => setTimeout(resolve, Math.max(0, 360 - (performance.now() - began))));
       show('ready', 'PDF ready');
+      if (!reduceMotion.matches) await new Promise(resolve => setTimeout(resolve, 900));
+      if (document.visibilityState === 'visible' && readyUrl && (!navigator.userActivation || navigator.userActivation.isActive)) {
+        if (!useReady()) show('ready', 'Ready · Open');
+      } else show('ready', 'Ready · Open');
     } catch {
-      if (!target.closed) target.close();
       show('failed', 'Try again');
     } finally {
       clearTimeout(timeout);
@@ -685,7 +754,7 @@ function downloads() {
 }
 
 function viewers() {
-  const dialog = $('dialog');
+  const dialog = $('.project-viewer');
   if (!dialog.showModal) return;
   const panel = $('.viewer-window', dialog);
   const body = $('.viewer-body', dialog);

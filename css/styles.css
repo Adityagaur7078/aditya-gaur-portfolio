@@ -2044,14 +2044,6 @@ dialog::backdrop {
   .theme:hover .theme-thumb i {
     scale: 1.08
   }
-
-  .biteloop img {
-    transition: transform .62s cubic-bezier(.2, .76, .26, 1)
-  }
-
-  .biteloop:hover img {
-    transform: translateY(-3%) rotate(3deg) scale(1.06)
-  }
 }
 
 @media (forced-colors: active) {
@@ -2703,5 +2695,1374 @@ dialog::backdrop {
 @media (forced-colors: active) {
   #nav a[aria-current] {
     outline: 2px solid CanvasText
+  }
+}
+
+/* Release preview: editorial title, stable corners and a compact mobile sheet. */
+h1 span {
+  overflow: visible;
+  clip-path: inset(-.10em -.16em -.30em -.12em);
+}
+
+h1 b {
+  transform-origin: left bottom
+}
+
+h1 i {
+  display: inline-block;
+  transform-origin: 50% 80%
+}
+
+.explore {
+  gap: 13px
+}
+
+.explore-icon {
+  width: 33px;
+  height: 33px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ink) 13%, transparent);
+  position: relative;
+  flex: none;
+  transition: background .32s;
+}
+
+.explore-icon .icon {
+  width: 18px;
+  height: 18px;
+  position: absolute;
+  transform: rotate(-45deg);
+  transition: transform .5s var(--ease), opacity .32s;
+}
+
+.explore-icon .icon+.icon {
+  transform: translate(-15px, -24px) rotate(-45deg);
+  opacity: 0
+}
+
+.explore:is(:hover, :focus-visible, .launching) .explore-icon {
+  background: color-mix(in srgb, var(--ink) 20%, transparent)
+}
+
+.explore:is(:hover, :focus-visible, .launching) .explore-icon .icon:first-child {
+  transform: translate(13px, 25px) rotate(0);
+  opacity: 0
+}
+
+.explore:is(:hover, :focus-visible, .launching) .explore-icon .icon+.icon {
+  transform: translate(0, 0) rotate(0);
+  opacity: 1
+}
+
+.indicator {
+  border-radius: 16px;
+  transform: translate3d(3px, 0, 0);
+  opacity: 0;
+  transition: opacity .2s;
+  will-change: transform, width
+}
+
+#nav a {
+  transition: color .24s
+}
+
+.entering .assistant-launch {
+  visibility: hidden
+}
+
+.burger-art,
+.js-art {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden
+}
+
+.burger-art .burger-hover {
+  transform-box: view-box;
+  transform-origin: 50% 64%;
+  transition: transform .48s var(--ease)
+}
+
+@media (hover:hover) and (pointer:fine) {
+  .biteloop:hover .burger-hover {
+    transform: scale(1.035) rotate(-2deg)
+  }
+}
+
+.biteloop span {
+  top: 6%;
+  font-size: 18.7cqw;
+  z-index: 0;
+  color: #fff4dc;
+  opacity: 1;
+  letter-spacing: -.085em;
+  transform: rotate(-4deg);
+  text-shadow: 0 3px 0 #a33a2922
+}
+
+.burger-art {
+  z-index: 1
+}
+
+.open-pdf {
+  min-width: 11em
+}
+
+.open-pdf[data-phase="ready"] {
+  border-color: var(--accent);
+  background: var(--shade-panel)
+}
+
+@media(max-width:760px) {
+  :root {
+    --bar: 64px
+  }
+
+  .nav-wrap {
+    gap: 9px
+  }
+
+  .js .menu {
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--line);
+    background: var(--surface)
+  }
+
+  .menu i {
+    width: 19px;
+    height: 2px;
+    border-radius: 2px;
+    transition: transform .30s var(--ease)
+  }
+
+  .header.expanded {
+    background: var(--bg);
+    box-shadow: 0 1px 0 var(--line)
+  }
+
+  #nav {
+    left: auto;
+    right: 4.5%;
+    top: calc(var(--bar) + 8px);
+    transform: none;
+    width: min(91%, 360px);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 9px;
+    border-radius: 19px;
+    background: var(--surface);
+    border: 1px solid var(--edge);
+    box-shadow: 0 18px 50px #0003;
+    max-height: calc(100dvh - var(--bar) - 24px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    transform-origin: top right;
+  }
+
+  #nav a {
+    min-height: 51px;
+    padding: 13px 16px;
+    text-align: left;
+    font-size: 1rem;
+    border-radius: 11px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--text)
+  }
+
+  #nav a::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border: 1px solid var(--edge);
+    border-radius: 50%;
+    margin-left: 12px
+  }
+
+  #nav a[aria-current] {
+    background: var(--pill);
+    color: var(--pill-ink)
+  }
+
+  #nav a[aria-current]::after {
+    background: var(--accent);
+    border-color: transparent
+  }
+
+  #nav .indicator {
+    display: none
+  }
+
+  .js #nav {
+    translate: 0 0;
+    scale: 1;
+    transition: opacity .19s, translate .3s var(--ease), scale .3s var(--ease), visibility .23s
+  }
+
+  .js .header:not(.expanded) #nav {
+    translate: 0 -10px;
+    scale: .97;
+    opacity: 0
+  }
+
+  html:not(.js) #nav {
+    position: static;
+    width: 100%;
+    grid-column: 1/-1
+  }
+
+  html:not(.js) .hero {
+    padding-top: 290px
+  }
+
+  .explore-icon {
+    width: 29px;
+    height: 29px
+  }
+
+  .open-pdf {
+    min-width: 10em
+  }
+}
+
+/* Public-profile assistant. The site remains usable with scripts disabled. */
+.assistant-launch {
+  z-index: 21;
+  position: fixed;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 50px;
+  padding: 0 17px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--edge);
+  border-radius: 999px;
+  box-shadow: 0 8px 24px #0003;
+  font-weight: 600;
+  font-size: .9rem;
+  transition: transform .3s var(--ease), border-color .25s, background .25s;
+}
+
+.assistant-launch .icon {
+  width: 24px;
+  height: 24px;
+  color: var(--accent)
+}
+
+.assistant-launch:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  background: var(--shade-panel)
+}
+
+.assistant-panel {
+  position: fixed;
+  inset: auto 0 0 auto;
+  margin: 0 max(18px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) 0;
+  width: min(416px, calc(100vw - 36px));
+  height: min(630px, calc(100dvh - 40px));
+  border: 1px solid var(--edge);
+  border-radius: 24px;
+  background: var(--surface);
+  box-shadow: 0 22px 80px #0006;
+  padding: 0;
+  overflow: hidden;
+  color: var(--text);
+}
+
+.assistant-panel[open] {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto auto auto;
+  place-items: stretch;
+  animation: assistant-in .28s var(--ease)
+}
+
+.assistant-panel::backdrop {
+  background: rgba(10, 14, 11, .22);
+}
+
+@keyframes assistant-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(.98)
+  }
+
+  to {
+    opacity: 1;
+    transform: none
+  }
+}
+
+.assistant-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 17px 17px 14px;
+  border-bottom: 1px solid var(--line)
+}
+
+.assistant-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: var(--pill);
+  color: var(--pill-ink);
+  display: grid;
+  place-items: center;
+  font: 700 1.04rem/1 var(--mono);
+  flex: none
+}
+
+.assistant-head h2 {
+  font: 700 1.15rem/1.22 Space, Arial, sans-serif;
+  letter-spacing: -.035em
+}
+
+.assistant-head p {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: .81rem
+}
+
+.assistant-close {
+  margin-left: auto;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--well)
+}
+
+.assistant-close:hover {
+  background: var(--shade-panel)
+}
+
+.assistant-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 16px;
+  border-bottom: 1px solid var(--line);
+  font-size: .83rem;
+  color: var(--muted)
+}
+
+.assistant-toolbar button,
+.assistant-back {
+  color: var(--accent);
+  font-weight: 600;
+  padding: 8px;
+  border-radius: 9px;
+  margin-left: auto;
+  background: var(--well)
+}
+
+.assistant-toolbar button:hover,
+.assistant-back:hover {
+  background: var(--shade-panel)
+}
+
+.assistant-toolbar select {
+  max-width: 114px;
+  background: var(--well);
+  color: var(--text);
+  font: inherit;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 6px
+}
+
+.assistant-chat {
+  overflow: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 17px 15px;
+  scrollbar-width: thin
+}
+
+.assistant-bubble {
+  max-width: 92%;
+  padding: 11px 13px;
+  background: var(--well);
+  border: 1px solid var(--line);
+  border-radius: 14px 14px 14px 4px;
+  color: var(--text);
+  font-size: .93rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.56
+}
+
+.assistant-bubble.user {
+  align-self: flex-end;
+  background: var(--pill);
+  color: var(--pill-ink);
+  border-color: var(--pill-edge);
+  border-radius: 14px 14px 4px 14px
+}
+
+.assistant-bubble small {
+  display: block;
+  color: var(--muted);
+  font-size: .75rem;
+  padding-top: 7px
+}
+
+.assistant-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin-top: 9px;
+  white-space: normal
+}
+
+.assistant-links a {
+  font-size: .84rem;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px
+}
+
+.assistant-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 5px 15px 10px
+}
+
+.assistant-suggestions button {
+  font-size: .81rem;
+  color: var(--text);
+  background: var(--well);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 10px;
+  line-height: 1.4;
+  transition: border-color .23s
+}
+
+.assistant-suggestions button:is(:hover, :focus-visible) {
+  border-color: var(--accent)
+}
+
+.assistant-compose {
+  display: flex;
+  gap: 7px;
+  padding: 10px 15px 6px;
+  border-top: 1px solid var(--line)
+}
+
+.assistant-compose input,
+.assistant-message input,
+.assistant-message textarea {
+  font: inherit;
+  font-size: 1rem;
+  padding: 10px 11px;
+  width: 100%;
+  min-width: 0;
+  background: var(--well);
+  color: var(--text);
+  border: 1px solid var(--edge);
+  border-radius: 11px;
+  outline-offset: 1px;
+}
+
+.assistant-send {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  flex: none;
+  background: var(--cta);
+  color: var(--ink);
+  border-radius: 11px;
+  transition: transform .2s
+}
+
+.assistant-send:active {
+  transform: scale(.93)
+}
+
+.assistant-send:disabled {
+  opacity: .5;
+  cursor: wait
+}
+
+.assistant-note {
+  color: var(--muted);
+  font-size: .73rem;
+  line-height: 1.35;
+  padding: 4px 15px 12px
+}
+
+.assistant-panel[data-view="message"] .assistant-chat,
+.assistant-panel[data-view="message"] .assistant-suggestions,
+.assistant-panel[data-view="message"] .assistant-compose,
+.assistant-panel[data-view="message"] .assistant-note {
+  display: none
+}
+
+.assistant-message {
+  grid-row: 3/-1;
+  padding: 15px 17px 20px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin
+}
+
+.assistant-message h3 {
+  margin: 14px 0 4px;
+  font-size: 1.35rem;
+  letter-spacing: -.04em
+}
+
+.assistant-message p {
+  font-size: .87rem;
+  color: var(--muted);
+  margin: 0 0 14px
+}
+
+.assistant-message label {
+  display: block;
+  margin: 13px 0 5px;
+  font-weight: 600;
+  font-size: .86rem
+}
+
+.assistant-message textarea {
+  resize: vertical;
+  max-height: 180px;
+  min-height: 95px
+}
+
+.assistant-message .assistant-mail {
+  width: 100%;
+  margin: 15px 0 8px
+}
+
+.assistant-message .assistant-form-status {
+  color: var(--accent);
+  margin: 0;
+  overflow-wrap: anywhere
+}
+
+@media(max-width:590px) {
+  .assistant-launch {
+    min-height: 48px;
+    width: 48px;
+    padding: 0;
+    justify-content: center;
+    right: max(12px, env(safe-area-inset-right));
+    bottom: max(12px, env(safe-area-inset-bottom))
+  }
+
+  .assistant-launch span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden
+  }
+
+  .assistant-panel {
+    width: 100%;
+    max-width: 100%;
+    height: min(680px, calc(100dvh - 12px));
+    margin: 0;
+    border-radius: 23px 23px 0 0;
+    padding-bottom: env(safe-area-inset-bottom)
+  }
+
+  .assistant-panel[open] {
+    animation: assistant-in .3s var(--ease)
+  }
+
+  .assistant-note {
+    padding-bottom: 10px
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .explore-icon .icon {
+    transition: none !important
+  }
+
+  .assistant-panel[open] {
+    animation: none
+  }
+}
+
+/* Leave room for the floating assistant beside the hero metadata. */
+@media(min-width:761px) and (max-width:1500px) {
+  .baseline p {
+    margin-right: 76px
+  }
+}
+
+/* Refined artwork: depth without layout movement or full-screen filters. */
+.biteloop {
+  background: radial-gradient(ellipse at 52% 97%, #ffd27c, #ef6838 60%, #bf392f);
+}
+
+.burger-art .burger-hover {
+  transform-origin: 50% 70%;
+}
+
+@media(hover:hover) and (pointer:fine) {
+  .biteloop:hover .burger-hover {
+    transform: scale(1.028) rotate(-1.3deg)
+  }
+}
+
+.js-art .js-connections {
+  stroke-linecap: round;
+}
+
+.hills .landscape {
+  border-radius: 17px 17px 0 0;
+  overflow: hidden;
+}
+
+[data-theme="dark"] .landscape .hill-layer-1>path {
+  fill: #628778
+}
+
+[data-theme="dark"] .landscape .hill-layer-2>path {
+  fill: #355f54
+}
+
+[data-theme="dark"] .landscape .hill-layer-3>path {
+  fill: #203f39
+}
+
+[data-theme="dark"] .landscape .hill-layer-4>path {
+  fill: #12221f
+}
+
+[data-theme="dark"] .landscape .hill-layer polyline {
+  stroke: #b5dcac;
+  stroke-opacity: .55
+}
+
+[data-theme="light"] .landscape .day-sky {
+  opacity: 1
+}
+
+[data-theme="light"] .landscape .sky-comet {
+  display: none
+}
+
+[data-theme="light"] .landscape .hill-layer-1>path {
+  fill: #96b8a1
+}
+
+[data-theme="light"] .landscape .hill-layer-2>path {
+  fill: #5c9177
+}
+
+[data-theme="light"] .landscape .hill-layer-3>path {
+  fill: #346451
+}
+
+[data-theme="light"] .landscape .hill-layer-4>path {
+  fill: #193d33
+}
+
+[data-theme="light"] .landscape .hill-layer polyline {
+  stroke: #c8e6d2;
+  stroke-opacity: .68
+}
+
+[data-theme="light"] .landscape .hill-mists {
+  stroke: #fffbed
+}
+
+.tags li {
+  transform: none !important;
+  opacity: 1 !important;
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .burger-art .burger-hover {
+    transition: none;
+    transform: none !important;
+  }
+}
+
+[data-theme="dark"] .landscape>path {
+  fill: #12221f
+}
+
+[data-theme="light"] .landscape>path {
+  fill: #193d33
+}
+
+.assistant-head p {
+  line-height: 1.4
+}
+
+
+/* Refined controls: a compact, tactile two-position switch and a clear CTA. */
+.js .theme {
+  --diameter: 34px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0;
+  width: calc(var(--diameter)*2 + 6px);
+  height: calc(var(--diameter) + 6px);
+  border: 1px solid var(--edge);
+  background: var(--well);
+  padding: 2px;
+  box-shadow: inset 0 1px 3px #0002, 0 1px 2px #0001;
+}
+
+.theme-symbol {
+  display: grid;
+  place-items: center;
+  z-index: 2;
+  pointer-events: none;
+  color: var(--muted);
+  transition: color .3s, transform .4s var(--ease);
+}
+
+.theme-symbol svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round
+}
+
+.theme-thumb {
+  z-index: 1;
+  left: 2px;
+  top: 2px;
+  width: var(--diameter);
+  height: var(--diameter);
+  border-radius: 50%;
+  background: var(--cta);
+  box-shadow: 0 1px 4px #0003;
+  transition: transform .48s cubic-bezier(.24, .92, .24, 1), background .35s;
+}
+
+[data-theme="dark"] .moon-symbol,
+[data-theme="light"] .sun-symbol {
+  color: var(--ink);
+  transform: rotate(-10deg)
+}
+
+[data-theme="light"] .theme-thumb {
+  transform: translateX(100%);
+}
+
+[data-theme="light"] .theme-thumb {
+  background: #f0c35e;
+}
+
+[data-theme="light"] .sun-symbol {
+  color: #283520;
+}
+
+.theme:active .theme-thumb {
+  scale: .91
+}
+
+/* Illustrated BiteLoop cover: title stays readable and the hit area never moves. */
+.biteloop {
+  background: radial-gradient(ellipse at 52% 94%, #f5c278 0%, #ec8951 50%, #cd603e 100%);
+}
+
+.biteloop::before {
+  background: repeating-linear-gradient(118deg, #fff2cf09 0 1px, transparent 1px 22px);
+}
+
+.biteloop span {
+  top: 8%;
+  font-size: 17.8cqw;
+  transform: rotate(-1.7deg);
+  letter-spacing: -.074em;
+  text-shadow: 0 3px 0 #8c33251a;
+}
+
+.burger-art,
+.burger-art * {
+  pointer-events: none;
+}
+
+.burger-art .burger-hover {
+  transform-box: view-box;
+  transform-origin: 50% 68%;
+  transition: transform .52s cubic-bezier(.22, .72, .25, 1);
+}
+
+@media(hover:hover) and (pointer:fine) {
+  .biteloop:hover .burger-hover {
+    transform: translateY(-5px) scale(1.032);
+  }
+}
+
+.scenic {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  overflow: hidden;
+}
+
+.scenic figcaption {
+  padding: 8px 11px 10px;
+  margin: 0;
+}
+
+.hills .landscape {
+  display: block;
+  border-radius: 0;
+}
+
+[data-theme="light"] .day-cloud {
+  opacity: .7;
+}
+
+[data-theme="light"] .moon-craters {
+  visibility: hidden;
+}
+
+[data-theme="dark"] .landscape .hill-layer-1>path {
+  fill: #537969;
+}
+
+[data-theme="dark"] .landscape .hill-layer-2>path {
+  fill: #31574e;
+}
+
+[data-theme="dark"] .landscape .hill-layer-3>path {
+  fill: #1c4039;
+}
+
+/* Chat and contact are separate tasks. No language dropdown or contact form inside chat. */
+.assistant-panel[open] {
+  grid-template-rows: auto minmax(0, 1fr) auto auto auto;
+}
+
+.assistant-head {
+  padding: 17px;
+}
+
+.assistant-head h2 {
+  font-size: 1.16rem;
+}
+
+.assistant-head p {
+  font-size: .82rem;
+}
+
+.assistant-chat {
+  padding: 17px 16px;
+  gap: 13px;
+}
+
+.assistant-bubble {
+  max-width: 94%;
+  padding: 12px 13px;
+  border-radius: 14px 14px 14px 4px;
+  font-size: .96rem;
+}
+
+.assistant-bubble.thinking {
+  animation: answer-breathe 1.5s ease-in-out infinite;
+}
+
+@keyframes answer-breathe {
+  50% {
+    opacity: .65;
+  }
+}
+
+.assistant-suggestions {
+  padding: 6px 16px 12px;
+}
+
+.assistant-compose {
+  background: var(--surface);
+  padding: 12px 15px 8px;
+}
+
+.assistant-compose input {
+  min-height: 45px;
+}
+
+.assistant-note {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 4px 15px 13px;
+  font-size: .78rem;
+}
+
+.ai-opt-in {
+  align-self: flex-start;
+  border: 1px solid var(--edge);
+  padding: 7px 12px;
+  border-radius: 8px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.ai-disclosure {
+  color: var(--muted);
+}
+
+.contact-compose {
+  max-width: 520px;
+  margin: 24px auto 28px;
+  text-align: left;
+  border: 1px solid var(--edge);
+  background: var(--bg);
+  border-radius: 16px;
+}
+
+.contact-compose summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 18px;
+  list-style: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.contact-compose summary::-webkit-details-marker {
+  display: none
+}
+
+.contact-compose summary .icon {
+  color: var(--accent)
+}
+
+.contact-expand {
+  margin-left: auto;
+  color: var(--accent);
+  font-size: 1.3rem;
+  transition: transform .25s;
+}
+
+.contact-compose[open] .contact-expand {
+  transform: rotate(45deg);
+}
+
+.contact-compose[open] summary {
+  border-bottom: 1px solid var(--line);
+}
+
+.contact-fields {
+  padding: 18px;
+  display: grid;
+  gap: 9px;
+}
+
+.contact .contact-fields p {
+  margin: 0 0 5px;
+  color: var(--muted);
+  font-size: .9rem;
+  line-height: 1.55;
+}
+
+.contact-fields label {
+  font-weight: 600;
+  font-size: .9rem;
+}
+
+.contact-fields input,
+.contact-fields textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+.contact-fields textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.contact-fields .contact-mail {
+  justify-self: start;
+  min-height: 46px;
+  margin-top: 7px;
+}
+
+.contact .contact-form-status {
+  color: var(--accent);
+}
+
+@media(max-width:590px) {
+  .assistant-panel {
+    height: min(650px, calc(100dvh - 18px));
+  }
+
+  .assistant-note {
+    padding-bottom: 12px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .assistant-bubble.thinking {
+    animation: none;
+  }
+}
+
+/* The loader owns the viewport until its timeline completes. */
+html.entering,
+html.entering body {
+  overflow: hidden;
+  overscroll-behavior: none
+}
+
+.entering .overture {
+  pointer-events: auto;
+  touch-action: none
+}
+
+.entering .skip {
+  visibility: hidden
+}
+
+/* Technical texture behind the hero; never move the face. */
+.hero {
+  position: relative;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 82% 30%, color-mix(in srgb, var(--accent) 4%, transparent), transparent 53%)
+}
+
+.stage::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: var(--bar) 0 10%;
+  z-index: -1;
+  background: radial-gradient(circle, color-mix(in srgb, var(--muted) 32%, transparent) .75px, transparent 1px) 0 0/22px 22px;
+  mask-image: radial-gradient(ellipse at 93% 38%, #000 0%, transparent 52%);
+  opacity: .35
+}
+
+.entering .stage::before {
+  opacity: 0
+}
+
+.role {
+  gap: 10px
+}
+
+.role span {
+  font-weight: 700
+}
+
+@media(max-width:760px) {
+  .stage::before {
+    mask-image: radial-gradient(ellipse at 50% 65%, #000 0%, transparent 63%);
+    opacity: .22
+  }
+}
+
+[data-theme="light"] .hero {
+  background: radial-gradient(ellipse at 82% 30%, #e6e9d65c, transparent 57%)
+}
+
+/* A gliding icon and tactile, visibly different day/night tracks. */
+.js .theme {
+  --diameter: 32px;
+  background: linear-gradient(120deg, #18231e, #252b25);
+  border-color: #536457;
+  box-shadow: inset 0 1px 4px #0005
+}
+
+[data-theme="light"].js .theme {
+  background: linear-gradient(120deg, #e4ebdf, #f0ead5);
+  border-color: #c3cbba;
+  box-shadow: inset 0 1px 3px #62715b20
+}
+
+.theme-thumb {
+  background: linear-gradient(150deg, #e0fb88, #b7e148);
+  box-shadow: 0 2px 5px #0005, inset 0 0 0 1px #ffffef45;
+  transition: transform .55s cubic-bezier(.23, .86, .28, 1), background .35s, box-shadow .3s
+}
+
+[data-theme="light"] .theme-thumb {
+  background: linear-gradient(150deg, #fff6c5, #f0bd55);
+  box-shadow: 0 2px 5px #62501e29, inset 0 0 0 1px #fff9e4
+}
+
+.theme-symbol {
+  color: #98a59b;
+  transition: color .35s, transform .52s cubic-bezier(.23, .86, .28, 1), opacity .3s
+}
+
+[data-theme="light"] .theme-symbol {
+  color: #687868
+}
+
+[data-theme="dark"] .moon-symbol {
+  color: #1e321e;
+  transform: rotate(-14deg) scale(1.06)
+}
+
+[data-theme="light"] .sun-symbol {
+  color: #5a4419;
+  transform: rotate(35deg) scale(1.06)
+}
+
+@media(max-width:760px) {
+  .js .theme {
+    --diameter: 30px
+  }
+}
+
+/* The robot launcher becomes a chat sheet, with reversible transitions. */
+.assistant-launch {
+  min-height: 50px;
+  padding: 5px 17px 5px 6px;
+  gap: 10px;
+  background: var(--surface);
+  border-color: var(--edge);
+  box-shadow: 0 6px 22px #0003
+}
+
+.bot-launch-icon {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--cta);
+  color: var(--ink);
+  transition: transform .35s var(--ease)
+}
+
+.assistant-launch .bot-launch-icon .icon {
+  width: 22px;
+  height: 22px;
+  color: var(--ink)
+}
+
+.assistant-launch:hover {
+  transform: none
+}
+
+.assistant-launch:hover .bot-launch-icon {
+  transform: rotate(-7deg) scale(1.05)
+}
+
+.assistant-launch:active .bot-launch-icon {
+  transform: scale(.92)
+}
+
+.assistant-mark {
+  background: var(--cta);
+  color: var(--ink);
+  border-radius: 12px
+}
+
+.assistant-mark .icon {
+  width: 23px;
+  height: 23px
+}
+
+.assistant-panel {
+  transform-origin: calc(100% - 30px) calc(100% - 30px)
+}
+
+.assistant-panel[open] {
+  animation: assistant-open .32s cubic-bezier(.2, .8, .22, 1) both
+}
+
+.assistant-panel[open].closing {
+  animation: none;
+  pointer-events: none
+}
+
+.assistant-panel[open]::backdrop {
+  animation: assistant-backdrop-in .32s ease both
+}
+
+.assistant-panel[open].closing::backdrop {
+  animation: assistant-backdrop-out .24s ease both
+}
+
+@keyframes assistant-open {
+  from {
+    opacity: 0;
+    transform: translate(12px, 22px) scale(.89)
+  }
+
+  to {
+    opacity: 1;
+    transform: none
+  }
+}
+
+@keyframes assistant-close {
+  from {
+    opacity: 1;
+    transform: none
+  }
+
+  to {
+    opacity: 0;
+    transform: translate(12px, 22px) scale(.89)
+  }
+}
+
+@keyframes assistant-backdrop-in {
+  from {
+    background: transparent
+  }
+
+  to {
+    background: rgba(10, 14, 11, .22)
+  }
+}
+
+@keyframes assistant-backdrop-out {
+  from {
+    background: rgba(10, 14, 11, .22)
+  }
+
+  to {
+    background: transparent
+  }
+}
+
+@media(max-width:590px) {
+  .assistant-launch {
+    width: 52px;
+    min-height: 52px;
+    padding: 5px
+  }
+
+  .assistant-launch .bot-launch-icon {
+    position: static;
+    width: 40px;
+    height: 40px;
+    flex-basis: 40px;
+    clip-path: none;
+    overflow: visible
+  }
+
+  .assistant-launch .bot-launch-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden
+  }
+
+  .assistant-panel {
+    transform-origin: 50% 100%
+  }
+
+  @keyframes assistant-open {
+    from {
+      opacity: 0;
+      transform: translateY(75px)
+    }
+
+    to {
+      opacity: 1;
+      transform: none
+    }
+  }
+
+  @keyframes assistant-close {
+    from {
+      opacity: 1;
+      transform: none
+    }
+
+    to {
+      opacity: 0;
+      transform: translateY(75px)
+    }
+  }
+}
+
+.contact-compose {
+  overflow: hidden;
+  transition: border-color .25s, background .25s
+}
+
+.contact-compose summary {
+  min-height: 54px;
+  transition: background .25s, border-color .25s
+}
+
+.contact-compose summary:hover {
+  background: var(--well)
+}
+
+.contact-reveal {
+  overflow: hidden
+}
+
+.contact-fields {
+  min-height: 0
+}
+
+.contact-fields input:focus,
+.contact-fields textarea:focus {
+  border-color: var(--accent)
+}
+
+.contact-compose[open] .contact-expand {
+  transform: rotate(45deg)
+}
+
+.contact-compose.closing .contact-expand {
+  transform: none
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+  .assistant-panel[open],
+  .assistant-panel[open].closing,
+  .assistant-panel[open]::backdrop,
+  .assistant-panel[open].closing::backdrop {
+    animation: none !important;
+    transform: none !important
+  }
+
+  .theme-thumb,
+  .theme-symbol,
+  .bot-launch-icon {
+    transition: none !important
+  }
+
+  .burger-art .burger-hover {
+    transform: none !important;
+    transition: none !important
   }
 }
